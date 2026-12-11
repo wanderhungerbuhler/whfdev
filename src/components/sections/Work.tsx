@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl'
 import ExpressoSvg from '@/assets/expresso.svg'
 import PemMovelImg from '@/assets/pemmovel.png'
 import SicNoticiasSvg from '@/assets/sicnoticias.svg'
+import SpmsAppImg from '@/assets/spms-app.png'
 import ZionStorySvg from '@/assets/zionstory.svg'
 import { Reveal } from '@/components/ui/Reveal'
 import { BRANDS } from '@/data/brands'
@@ -75,6 +76,14 @@ const selected: Case[] = [
     href: 'https://apps.apple.com/pt/app/pem-m%C3%B3vel/id1432889918',
     logo: PemMovelImg,
     gradient: 'from-coral-orange/15 to-coral-pink/5',
+  },
+  {
+    title: 'SPMS',
+    role: 'Apps · Saúde pública · Portugal',
+    hint: 'Serviços Partilhados do Ministério da Saúde.',
+    href: 'https://www.spms.min-saude.pt/',
+    logo: SpmsAppImg,
+    gradient: 'from-coral-pink/15 to-coral/5',
   },
   {
     title: 'Zion Story',
@@ -152,7 +161,7 @@ function CaseCard({ c }: { c: Case }) {
 // stacked from the sm breakpoint up.
 function AppCard({ c }: { c: Case }) {
   const cls =
-    'card-gradient group relative flex overflow-hidden transition hover:bg-canvas-card sm:flex-col'
+    'card-gradient group relative flex w-full overflow-hidden transition hover:bg-canvas-card sm:flex-col'
 
   const body = (
     <>
@@ -230,9 +239,14 @@ export function Work() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
             {selected.map((c) => (
-              <AppCard key={c.title} c={c} />
+              <div
+                key={c.title}
+                className="flex w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(20%-0.8rem)]"
+              >
+                <AppCard c={c} />
+              </div>
             ))}
           </div>
         </Reveal>
