@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 
 import ExpressoSvg from '@/assets/expresso.svg'
+import PemMovelImg from '@/assets/pemmovel.png'
 import SicNoticiasSvg from '@/assets/sicnoticias.svg'
 import ZionStorySvg from '@/assets/zionstory.svg'
 import { Reveal } from '@/components/ui/Reveal'
@@ -66,6 +67,14 @@ const selected: Case[] = [
     href: 'https://apps.apple.com/pt/app/sic-not%C3%ADcias/id1478878799?l=en-GB',
     logo: SicNoticiasSvg,
     gradient: 'from-coral-orange/15 to-coral/5',
+  },
+  {
+    title: 'PEM Móvel',
+    role: 'iOS · Android · SPMS',
+    hint: 'Prescrição eletrónica de medicamentos do Serviço Nacional de Saúde.',
+    href: 'https://apps.apple.com/pt/app/pem-m%C3%B3vel/id1432889918',
+    logo: PemMovelImg,
+    gradient: 'from-coral-orange/15 to-coral-pink/5',
   },
   {
     title: 'Zion Story',
@@ -221,7 +230,7 @@ export function Work() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {selected.map((c) => (
               <AppCard key={c.title} c={c} />
             ))}
