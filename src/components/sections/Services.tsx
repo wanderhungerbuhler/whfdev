@@ -2,11 +2,11 @@
 
 import {
   IconAppWindow,
-  IconBrandAndroid,
-  IconBrandApple,
+  IconBuildingStore,
   IconChartBar,
   IconCode,
   IconDatabaseCog,
+  IconDeviceMobile,
   IconRocket,
   IconShoppingBag,
 } from '@tabler/icons-react'
@@ -21,13 +21,13 @@ export function Services() {
   const t = useTranslations('Index.services')
   const it = useTranslations('Index.services.items')
 
-  const items: { key: string; icon: ReactNode }[] = [
+  const items: { key: string; icon: ReactNode; tag?: boolean }[] = [
+    { key: 'local', icon: <IconBuildingStore size={22} />, tag: true },
+    { key: 'landing', icon: <IconRocket size={22} /> },
+    { key: 'apps', icon: <IconDeviceMobile size={22} /> },
+    { key: 'web', icon: <IconAppWindow size={22} /> },
     { key: 'crm', icon: <IconDatabaseCog size={22} /> },
     { key: 'dashboard', icon: <IconChartBar size={22} /> },
-    { key: 'landing', icon: <IconRocket size={22} /> },
-    { key: 'ios', icon: <IconBrandApple size={22} /> },
-    { key: 'android', icon: <IconBrandAndroid size={22} /> },
-    { key: 'web', icon: <IconAppWindow size={22} /> },
     { key: 'ecommerce', icon: <IconShoppingBag size={22} /> },
     { key: 'consult', icon: <IconCode size={22} /> },
   ]
@@ -44,7 +44,7 @@ export function Services() {
         </Reveal>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map(({ key, icon }, idx) => (
+          {items.map(({ key, icon, tag }, idx) => (
             <Reveal
               key={key}
               as="article"
@@ -55,9 +55,15 @@ export function Services() {
                 <span className="grid h-10 w-10 place-items-center rounded-md border border-rule-soft bg-canvas-card text-coral transition group-hover:text-coral-soft">
                   {icon}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-dim">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
+                {tag ? (
+                  <span className="rounded-full border border-coral/30 bg-coral/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-coral">
+                    {it(`${key}.tag`)}
+                  </span>
+                ) : (
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-dim">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                )}
               </div>
               <h3 className="mt-2 text-base font-semibold tracking-tight text-ink">
                 {it(`${key}.title`)}

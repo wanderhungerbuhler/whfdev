@@ -3,6 +3,7 @@
     "nav": {
       "work": "Trabalho",
       "services": "Serviços",
+      "express": "Express",
       "process": "Processo",
       "blog": "Blog",
       "contact": "Contato",
@@ -22,24 +23,47 @@
     },
     "hero": {
       "eyebrow": "WHFDEV · TECH CONSULTING · EST. 2011",
-      "titlePre": "Software com",
-      "titleEm": "bom gosto,",
-      "titlePost": "entregue no prazo.",
-      "lede": "Há 14 anos desenhamos e construímos CRMs, dashboards, landing pages e aplicativos iOS e Android para marcas que não aceitam o ordinário. Estúdio enxuto, decisões rápidas, código que envelhece bem.",
-      "ctaPrimary": "Iniciar um projeto",
-      "ctaSecondary": "Ver trabalhos",
+      "titlePre": "Sites, apps e software",
+      "titleEm": "feitos para o seu negócio.",
+      "lede": "Há 14 anos desenhamos e construímos produtos digitais: do site do negócio do bairro aos apps da SIC Notícias e do Expresso. Estúdio enxuto, decisões rápidas, entregas no prazo.",
+      "doorLocalTag": "WHFDEV Express",
+      "doorLocalTitle": "Tenho um negócio local",
+      "doorLocalDesc": "Site pronto em 5 a 7 dias úteis, a partir de €29/mês. Você vê o rascunho antes de pagar.",
+      "doorLocalCta": "Pedir rascunho grátis",
+      "doorCustomTag": "Estúdio",
+      "doorCustomTitle": "Preciso de algo sob medida",
+      "doorCustomDesc": "Apps iOS e Android, plataformas web, CRMs, dashboards e lojas online.",
+      "doorCustomCta": "Iniciar um projeto",
       "metaYears": "anos no ofício",
       "metaProjects": "produtos enviados",
-      "metaTeam": "estúdio independente"
+      "metaDays": "dias úteis para um site Express",
+      "metaPrice": "por mês, domínio e hospedagem incluídos"
     },
     "marquee": {
       "label": "Confiança de marcas que constroem em alto nível"
+    },
+    "express": {
+      "eyebrow": "WHFDEV Express · Negócios locais",
+      "titlePre": "Veja o seu site",
+      "titleEm": "antes de pagar.",
+      "lede": "Fazemos um rascunho grátis da página inicial do seu negócio. Se gostar, ele fica no ar em 5 a 7 dias úteis. Se não gostar, não paga nada.",
+      "b1": "A partir de €29 por mês, com domínio e hospedagem incluídos",
+      "b2": "Botão de WhatsApp, mapa, serviços e preços",
+      "b3": "Alterações incluídas todos os meses",
+      "ctaPrimary": "Pedir rascunho grátis",
+      "ctaSecondary": "Ver planos",
+      "note": "Disponível para negócios em Portugal"
     },
     "services": {
       "eyebrow": "Serviços",
       "title": "O que construímos.",
       "lede": "Produtos digitais ponta-a-ponta — do brief estratégico ao deploy. Tecnologia moderna, design intencional, manutenção previsível.",
       "items": {
+        "local": {
+          "title": "Sites para negócios locais",
+          "desc": "Página ou site com serviços, preços, WhatsApp e mapa. Pronto em 5 a 7 dias úteis, a partir de €29/mês.",
+          "tag": "Express"
+        },
         "crm": {
           "title": "CRMs sob medida",
           "desc": "Sistemas de relacionamento desenhados para o seu funil. Pipelines, automações, integrações e relatórios — sem inchar."
@@ -52,13 +76,9 @@
           "title": "Landing pages",
           "desc": "Páginas de alta conversão para campanhas e lançamentos. Performance perfeita, copy afiada, mensuração de ponta a ponta."
         },
-        "ios": {
-          "title": "Aplicativos iOS",
-          "desc": "Apps nativos e híbridos publicados na App Store. UX afinada, distribuição cuidada, releases sem surpresas."
-        },
-        "android": {
-          "title": "Aplicativos Android",
-          "desc": "Apps Android performáticos na Play Store. Suporte amplo de dispositivos, deeplinks, notificações e analytics."
+        "apps": {
+          "title": "Aplicativos iOS e Android",
+          "desc": "Apps nativos e híbridos publicados na App Store e na Play Store, com notificações e analytics."
         },
         "web": {
           "title": "Web apps & SaaS",

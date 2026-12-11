@@ -3,6 +3,7 @@
     "nav": {
       "work": "Work",
       "services": "Services",
+      "express": "Express",
       "process": "Process",
       "blog": "Blog",
       "contact": "Contact",
@@ -22,24 +23,47 @@
     },
     "hero": {
       "eyebrow": "WHFDEV · TECH CONSULTING · EST. 2011",
-      "titlePre": "Software with",
-      "titleEm": "taste,",
-      "titlePost": "shipped on time.",
-      "lede": "14 years designing and building CRMs, dashboards, landing pages and iOS/Android apps for brands that refuse the ordinary. Small studio, fast decisions, code that ages well.",
-      "ctaPrimary": "Start a project",
-      "ctaSecondary": "See the work",
+      "titlePre": "Websites, apps and software",
+      "titleEm": "built for your business.",
+      "lede": "For 14 years we have designed and built digital products: from the neighbourhood shop’s website to the SIC Notícias and Expresso apps. Small studio, fast decisions, shipped on time.",
+      "doorLocalTag": "WHFDEV Express",
+      "doorLocalTitle": "I run a local business",
+      "doorLocalDesc": "Website ready in 5 to 7 working days, from €29/month. See the draft before you pay.",
+      "doorLocalCta": "Get a free draft",
+      "doorCustomTag": "Studio",
+      "doorCustomTitle": "I need something custom",
+      "doorCustomDesc": "iOS and Android apps, web platforms, CRMs, dashboards and online stores.",
+      "doorCustomCta": "Start a project",
       "metaYears": "years in craft",
       "metaProjects": "products shipped",
-      "metaTeam": "independent studio"
+      "metaDays": "working days for an Express website",
+      "metaPrice": "per month, domain and hosting included"
     },
     "marquee": {
       "label": "Trusted by brands that build at the highest level"
+    },
+    "express": {
+      "eyebrow": "WHFDEV Express · Local businesses",
+      "titlePre": "See your website",
+      "titleEm": "before you pay.",
+      "lede": "We make a free draft of your business’s home page. If you like it, it goes live in 5 to 7 working days. If you don’t, you pay nothing.",
+      "b1": "From €29 per month, domain and hosting included",
+      "b2": "WhatsApp button, map, services and prices",
+      "b3": "Changes included every month",
+      "ctaPrimary": "Get a free draft",
+      "ctaSecondary": "See plans",
+      "note": "Available for businesses in Portugal"
     },
     "services": {
       "eyebrow": "Services",
       "title": "What we build.",
       "lede": "End-to-end digital products — from strategic brief to deployment. Modern tech, intentional design, predictable maintenance.",
       "items": {
+        "local": {
+          "title": "Websites for local businesses",
+          "desc": "A page or site with services, prices, WhatsApp and a map. Ready in 5 to 7 working days, from €29/month.",
+          "tag": "Express"
+        },
         "crm": {
           "title": "Custom CRMs",
           "desc": "Relationship systems designed for your funnel. Pipelines, automations, integrations and reports — without bloat."
@@ -52,13 +76,9 @@
           "title": "Landing pages",
           "desc": "High-conversion pages for campaigns and launches. Perfect performance, sharp copy, end-to-end tracking."
         },
-        "ios": {
-          "title": "iOS apps",
-          "desc": "Native and hybrid apps shipped to the App Store. Refined UX, careful release pipelines, zero surprises."
-        },
-        "android": {
-          "title": "Android apps",
-          "desc": "Performant Android apps on the Play Store. Wide device support, deeplinks, push and analytics."
+        "apps": {
+          "title": "iOS and Android apps",
+          "desc": "Native and hybrid apps published on the App Store and Play Store, with notifications and analytics."
         },
         "web": {
           "title": "Web apps & SaaS",

@@ -3,6 +3,7 @@
     "nav": {
       "work": "Travaux",
       "services": "Services",
+      "express": "Express",
       "process": "Processus",
       "blog": "Blog",
       "contact": "Contact",
@@ -22,24 +23,47 @@
     },
     "hero": {
       "eyebrow": "WHFDEV · TECH CONSULTING · EST. 2011",
-      "titlePre": "Logiciel avec",
-      "titleEm": "du goût,",
-      "titlePost": "livré à temps.",
-      "lede": "14 ans à concevoir et construire des CRM, dashboards, landing pages et applications iOS/Android pour des marques exigeantes. Studio compact, décisions rapides, code qui vieillit bien.",
-      "ctaPrimary": "Démarrer un projet",
-      "ctaSecondary": "Voir les travaux",
+      "titlePre": "Sites, apps et logiciels",
+      "titleEm": "conçus pour votre activité.",
+      "lede": "Depuis 14 ans, nous concevons et construisons des produits numériques : du site du commerce de quartier aux applications de SIC Notícias et d’Expresso. Studio compact, décisions rapides, livraisons à temps.",
+      "doorLocalTag": "WHFDEV Express",
+      "doorLocalTitle": "J’ai un commerce local",
+      "doorLocalDesc": "Site prêt en 5 à 7 jours ouvrés, à partir de 29 €/mois. Vous voyez la maquette avant de payer.",
+      "doorLocalCta": "Demander une maquette gratuite",
+      "doorCustomTag": "Studio",
+      "doorCustomTitle": "J’ai besoin de sur-mesure",
+      "doorCustomDesc": "Apps iOS et Android, plateformes web, CRM, dashboards et boutiques en ligne.",
+      "doorCustomCta": "Démarrer un projet",
       "metaYears": "années d’expérience",
       "metaProjects": "produits livrés",
-      "metaTeam": "studio indépendant"
+      "metaDays": "jours ouvrés pour un site Express",
+      "metaPrice": "par mois, domaine et hébergement inclus"
     },
     "marquee": {
       "label": "Marques qui construisent au plus haut niveau"
+    },
+    "express": {
+      "eyebrow": "WHFDEV Express · Commerces locaux",
+      "titlePre": "Voyez votre site",
+      "titleEm": "avant de payer.",
+      "lede": "Nous réalisons gratuitement une maquette de la page d’accueil de votre activité. Si elle vous plaît, le site est en ligne en 5 à 7 jours ouvrés. Sinon, vous ne payez rien.",
+      "b1": "À partir de 29 € par mois, domaine et hébergement inclus",
+      "b2": "Bouton WhatsApp, carte, services et tarifs",
+      "b3": "Modifications incluses chaque mois",
+      "ctaPrimary": "Demander une maquette gratuite",
+      "ctaSecondary": "Voir les offres",
+      "note": "Disponible pour les entreprises au Portugal"
     },
     "services": {
       "eyebrow": "Services",
       "title": "Ce que nous construisons.",
       "lede": "Produits numériques de bout en bout — du brief stratégique au déploiement. Tech moderne, design intentionnel, maintenance prévisible.",
       "items": {
+        "local": {
+          "title": "Sites pour commerces locaux",
+          "desc": "Une page ou un site avec services, tarifs, WhatsApp et carte. Prêt en 5 à 7 jours ouvrés, à partir de 29 €/mois.",
+          "tag": "Express"
+        },
         "crm": {
           "title": "CRM sur mesure",
           "desc": "Systèmes de relation conçus pour votre tunnel. Pipelines, automatisations, intégrations et rapports — sans surcharge."
@@ -52,13 +76,9 @@
           "title": "Landing pages",
           "desc": "Pages à forte conversion pour campagnes et lancements. Performance parfaite, copy ciselée, tracking de bout en bout."
         },
-        "ios": {
-          "title": "Applications iOS",
-          "desc": "Apps natives et hybrides publiées sur l’App Store. UX raffinée, releases sans surprise."
-        },
-        "android": {
-          "title": "Applications Android",
-          "desc": "Apps Android performantes sur le Play Store. Large support d’appareils, deeplinks, notifications et analytics."
+        "apps": {
+          "title": "Applications iOS et Android",
+          "desc": "Apps natives et hybrides publiées sur l’App Store et le Play Store, avec notifications et analytics."
         },
         "web": {
           "title": "Web apps & SaaS",

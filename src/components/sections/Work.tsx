@@ -17,7 +17,7 @@ type Case = {
   title: string
   role: string
   hint: string
-  href: string
+  href?: string
   // Either a full preview image (cover) or a centered logo over a gradient
   preview?: string
   logo?: StaticImageData
@@ -45,7 +45,6 @@ const featured: Case[] = [
     title: 'Futebolada',
     role: 'iOS · Android · App nativo',
     hint: 'Encontre as melhores partidas de futebol entre amigos.',
-    href: 'https://futebolada.app',
     preview: '/futebolada.png',
     gradient: 'from-emerald-500/15 to-neutral-900/40',
   },
@@ -87,13 +86,11 @@ const selected: Case[] = [
 ]
 
 function CaseCard({ c }: { c: Case }) {
-  return (
-    <Link
-      href={c.href}
-      target="_blank"
-      rel="noreferrer"
-      className="card-gradient group relative flex flex-col overflow-hidden transition hover:bg-canvas-card"
-    >
+  const cls =
+    'card-gradient group relative flex flex-col overflow-hidden transition hover:bg-canvas-card'
+
+  const body = (
+    <>
       <div className="relative h-44 w-full overflow-hidden border-b border-rule-soft sm:h-56">
         <div
           className={`absolute inset-0 -z-10 bg-gradient-to-br ${c.gradient} opacity-90`}
@@ -125,16 +122,26 @@ function CaseCard({ c }: { c: Case }) {
       <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-lg font-semibold tracking-tight">{c.title}</h3>
-          <IconArrowUpRight
-            size={18}
-            className="shrink-0 text-ink-dim transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral"
-          />
+          {c.href && (
+            <IconArrowUpRight
+              size={18}
+              className="shrink-0 text-ink-dim transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral"
+            />
+          )}
         </div>
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted">
           {c.role}
         </p>
         <p className="mt-1 text-sm text-ink-soft">{c.hint}</p>
       </div>
+    </>
+  )
+
+  if (!c.href) return <div className={cls}>{body}</div>
+
+  return (
+    <Link href={c.href} target="_blank" rel="noreferrer" className={cls}>
+      {body}
     </Link>
   )
 }

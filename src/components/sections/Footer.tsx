@@ -15,6 +15,7 @@ export function Footer() {
   const navLinks = [
     { href: `/${locale}#work`, label: nav('work') },
     { href: `/${locale}#services`, label: nav('services') },
+    { href: `/${locale}#express`, label: nav('express') },
     { href: `/${locale}#process`, label: nav('process') },
     { href: `/${locale}/blog`, label: nav('blog') },
   ]

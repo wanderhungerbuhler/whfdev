@@ -1,4 +1,5 @@
 import { Contact } from '@/components/sections/Contact'
+import { Express } from '@/components/sections/Express'
 import { Footer } from '@/components/sections/Footer'
 import { Hero } from '@/components/sections/Hero'
 import { Marquee } from '@/components/sections/Marquee'
@@ -14,6 +15,7 @@ export default function Home() {
       <main className="bg-canvas">
         <Hero />
         <Marquee />
+        <Express />
         <Services />
         <Work />
         <Process />
