@@ -24,7 +24,7 @@ export function Marquee() {
               width={logo.w}
               quality={100}
               loading="eager"
-              className="h-6 w-auto opacity-50 grayscale transition hover:opacity-90 hover:grayscale-0 sm:h-8"
+              className="brand-logo h-6 w-auto opacity-50 grayscale transition hover:opacity-90 hover:grayscale-0 sm:h-8"
             />
           ))}
         </div>

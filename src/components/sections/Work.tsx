@@ -105,14 +105,6 @@ function CaseCard({ c }: { c: Case }) {
             sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
           />
-        ) : c.logo ? (
-          <Image
-            src={c.logo}
-            alt={c.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-contain p-5 opacity-95"
-          />
         ) : null}
 
         {c.preview && (
@@ -133,6 +125,56 @@ function CaseCard({ c }: { c: Case }) {
           {c.role}
         </p>
         <p className="mt-1 text-sm text-ink-soft">{c.hint}</p>
+      </div>
+    </>
+  )
+
+  if (!c.href) return <div className={cls}>{body}</div>
+
+  return (
+    <Link href={c.href} target="_blank" rel="noreferrer" className={cls}>
+      {body}
+    </Link>
+  )
+}
+
+// App cases: the phone is large and bleeds off the bottom of its panel, so the
+// card never shows a small mockup lost in empty space. Side by side on phones,
+// stacked from the sm breakpoint up.
+function AppCard({ c }: { c: Case }) {
+  const cls =
+    'card-gradient group relative flex overflow-hidden transition hover:bg-canvas-card sm:flex-col'
+
+  const body = (
+    <>
+      <div className="relative min-h-[152px] w-[38%] shrink-0 self-stretch overflow-hidden border-r border-rule-soft sm:h-64 sm:w-full sm:border-b sm:border-r-0">
+        <div
+          className={`absolute inset-0 bg-gradient-to-br ${c.gradient}`}
+        />
+        <div className="bg-grid-pattern absolute inset-0 opacity-60" />
+        {c.logo && (
+          <Image
+            src={c.logo}
+            alt=""
+            sizes="(max-width: 640px) 40vw, 220px"
+            className="absolute left-1/2 top-4 h-auto w-[74%] max-w-none -translate-x-1/2 drop-shadow-xl transition duration-500 group-hover:-translate-y-1 sm:top-7 sm:w-[46%]"
+          />
+        )}
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 p-4 sm:justify-start sm:gap-2 sm:p-5">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-lg font-semibold tracking-tight">{c.title}</h3>
+          {c.href && (
+            <IconArrowUpRight
+              size={18}
+              className="shrink-0 text-ink-dim transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-coral"
+            />
+          )}
+        </div>
+        <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-ink-muted sm:text-[11px] sm:tracking-[0.16em]">
+          {c.role}
+        </p>
+        <p className="mt-0.5 text-sm text-ink-soft sm:mt-1">{c.hint}</p>
       </div>
     </>
   )
@@ -181,7 +223,7 @@ export function Work() {
         <Reveal delay={0.1}>
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
             {selected.map((c) => (
-              <CaseCard key={c.title} c={c} />
+              <AppCard key={c.title} c={c} />
             ))}
           </div>
         </Reveal>
@@ -208,7 +250,7 @@ export function Work() {
                   src={b.src}
                   alt={b.alt}
                   quality={100}
-                  className="max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0 sm:max-h-20"
+                  className="brand-logo max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0 sm:max-h-20"
                 />
               </li>
             ))}

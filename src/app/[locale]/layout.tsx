@@ -15,7 +15,7 @@ import {
 } from '@/lib/seo'
 
 export const viewport: Viewport = {
-  themeColor: '#0A0A0B',
+  themeColor: '#FAF9F6',
   width: 'device-width',
   initialScale: 1,
 }
@@ -153,7 +153,7 @@ export default function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${GeistSans.variable} ${GeistMono.variable} bg-canvas`}
+      className={`${GeistSans.variable} ${GeistMono.variable} theme-light bg-canvas`}
     >
       <NextIntlClientProvider messages={messages}>
         <body className="font-sans antialiased">

@@ -240,3 +240,102 @@
     );
   }
 }
+
+/* ------------------------------------------------------------------
+   Light theme for the public site ([locale] routes).
+   Admin and proposal pages keep the dark default above.
+   Same logo and coral accent; only surfaces and text flip.
+   ------------------------------------------------------------------ */
+html.theme-light {
+  --canvas: 45 29% 97%;
+  --canvas-elev: 0 0% 100%;
+  --canvas-card: 45 22% 95%;
+  --ink: 240 3% 6%;
+  --ink-soft: 240 3% 24%;
+  --ink-muted: 240 2% 40%;
+  --ink-dim: 240 2% 56%;
+  --rule: 45 10% 84%;
+  --rule-soft: 45 12% 90%;
+
+  --background: 45 29% 97%;
+  --foreground: 240 3% 6%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 3% 6%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 3% 6%;
+  --primary: 240 3% 6%;
+  --primary-foreground: 45 29% 97%;
+  --secondary: 45 12% 92%;
+  --secondary-foreground: 240 3% 6%;
+  --muted: 45 12% 92%;
+  --muted-foreground: 240 2% 40%;
+  --destructive: 0 72% 45%;
+  --border: 45 10% 84%;
+  --input: 45 10% 84%;
+
+  color-scheme: light;
+}
+
+/* Coral as text needs more contrast on a light surface. */
+.theme-light .text-coral {
+  color: hsl(350 84% 47%);
+}
+
+.theme-light .text-gradient {
+  background: linear-gradient(
+    180deg,
+    hsl(var(--ink)) 0%,
+    hsl(var(--ink) / 0.72) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.theme-light .hero-mesh {
+  background:
+    radial-gradient(
+      600px 320px at 50% 0%,
+      hsl(var(--accent) / 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      500px 280px at 20% 30%,
+      hsl(var(--accent-pink) / 0.12),
+      transparent 70%
+    ),
+    radial-gradient(
+      500px 280px at 80% 30%,
+      hsl(var(--accent-orange) / 0.14),
+      transparent 70%
+    );
+}
+
+.theme-light .card-gradient {
+  box-shadow:
+    0 1px 2px hsl(240 6% 10% / 0.04),
+    0 14px 34px -18px hsl(240 6% 10% / 0.14);
+}
+.theme-light .card-gradient::before {
+  background: linear-gradient(
+    135deg,
+    hsl(240 6% 10% / 0.14) 0%,
+    hsl(240 6% 10% / 0.08) 35%,
+    hsl(var(--accent) / 0.34) 100%
+  );
+}
+
+.theme-light .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, hsl(240 6% 10% / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(240 6% 10% / 0.045) 1px, transparent 1px);
+}
+
+/* Partner logos are mid-grey artwork: darken them on a light surface. */
+.theme-light .brand-logo {
+  filter: grayscale(1) brightness(0.45);
+  opacity: 0.72;
+}
+.theme-light .brand-logo:hover {
+  opacity: 1;
+}

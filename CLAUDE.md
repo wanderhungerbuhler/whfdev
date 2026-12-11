@@ -56,6 +56,13 @@ pnpm lint     # ESLint
 - Use mensagens curtas no formato `<tipo>: <descrição imperativa>` (ex: `feat: add contact form`, `fix: typo in hero copy`, `chore: bump deps`).
 - **NÃO incluir Claude como co-author**. Não adicionar trailers `Co-Authored-By: Claude …` nem `Generated with Claude Code`. Commits devem aparecer apenas com a autoria do desenvolvedor.
 
+## Tema
+
+- O site público (`[locale]`: home, blog, legal) usa o **tema claro**: classe `theme-light` no `<html>` de `src/app/[locale]/layout.tsx`, com os tokens e ajustes no fim de `src/styles/global.css`.
+- `/admin`, `/p` e `/proposal` continuam no tema escuro padrão (`:root`).
+- Usar sempre os tokens (`bg-canvas`, `text-ink`, `border-rule`…), nunca branco/preto fixos, para funcionar nos dois temas. Logo e coral `#FF4D6D` são os mesmos nos dois.
+- Conteúdo dentro de `<Reveal>` é visível sem JavaScript; só o que está abaixo da dobra anima ao entrar no ecrã.
+
 ## SEO
 
 - Metadata canônica fica em `src/app/[locale]/layout.tsx` (`generateMetadata`).

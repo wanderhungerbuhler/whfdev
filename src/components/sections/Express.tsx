@@ -81,12 +81,12 @@ export function Express() {
 
             <div
               aria-hidden
-              className="relative mx-auto h-[280px] w-full max-w-[420px] self-end overflow-hidden sm:h-[400px]"
+              className="relative mx-auto h-[280px] w-full max-w-[420px] self-end [clip-path:inset(-80px_-80px_0_-80px)] sm:h-[400px]"
             >
               {phones.map((p) => (
                 <div
                   key={p.src}
-                  className={`absolute aspect-[1/2.04] rounded-[26px] border border-rule bg-black p-1.5 shadow-2xl shadow-black/60 sm:rounded-[32px] ${p.cls}`}
+                  className={`absolute aspect-[1/2.04] rounded-[26px] border border-rule bg-black p-1.5 shadow-2xl shadow-black/30 sm:rounded-[32px] ${p.cls}`}
                 >
                   <div className="relative h-full w-full overflow-hidden rounded-[20px] sm:rounded-[26px]">
                     <Image

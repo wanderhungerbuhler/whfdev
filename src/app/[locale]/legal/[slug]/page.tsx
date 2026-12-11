@@ -72,7 +72,7 @@ export default function LegalPage({ params: { locale, slug } }: Props) {
           </div>
 
           <div className="mx-auto max-w-3xl px-4 pb-20 sm:px-6 sm:pb-24">
-            <div className="prose prose-sm prose-invert max-w-none break-words prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-10 prose-h2:text-xl prose-h3:text-lg prose-p:text-ink-soft prose-a:text-coral prose-a:no-underline hover:prose-a:underline prose-strong:text-ink prose-li:marker:text-coral prose-ol:text-ink-soft prose-ul:text-ink-soft sm:prose-base sm:prose-h2:mt-12 sm:prose-h2:text-2xl sm:prose-h3:text-xl">
+            <div className="prose prose-sm max-w-none break-words prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-10 prose-h2:text-xl prose-h3:text-lg prose-p:text-ink-soft prose-a:text-coral prose-a:no-underline hover:prose-a:underline prose-strong:text-ink prose-li:marker:text-coral prose-ol:text-ink-soft prose-ul:text-ink-soft sm:prose-base sm:prose-h2:mt-12 sm:prose-h2:text-2xl sm:prose-h3:text-xl">
               <MDXRemote source={doc.content} />
             </div>
           </div>
