@@ -28,7 +28,7 @@
       "lede": "For 14 years we have designed and built digital products: from the neighbourhood shop’s website to the SIC Notícias and Expresso apps. Small studio, fast decisions, shipped on time.",
       "doorLocalTag": "WHFDEV Express",
       "doorLocalTitle": "I run a local business",
-      "doorLocalDesc": "Website ready in 5 to 7 working days, from €29/month. See the draft before you pay.",
+      "doorLocalDesc": "See the draft before you pay. If you like it, the site is live within 48 hours, from €29/month.",
       "doorLocalCta": "Get a free draft",
       "doorCustomTag": "Studio",
       "doorCustomTitle": "I need something custom",
@@ -36,7 +36,7 @@
       "doorCustomCta": "Start a project",
       "metaYears": "years in craft",
       "metaProjects": "products shipped",
-      "metaDays": "working days for an Express website",
+      "metaOnline": "for an Express website to go live",
       "metaPrice": "per month, domain and hosting included"
     },
     "marquee": {
@@ -46,7 +46,16 @@
       "eyebrow": "WHFDEV Express · Local businesses",
       "titlePre": "See your website",
       "titleEm": "before you pay.",
-      "lede": "We make a free draft of your business’s home page. If you like it, it goes live in 5 to 7 working days. If you don’t, you pay nothing.",
+      "lede": "We make a free draft of your business’s home page. If you like it, it goes live within 48 hours. If you don’t, you pay nothing.",
+      "s1Tag": "Free",
+      "s1Title": "Ask for the draft",
+      "s1Desc": "Tell us your business name and a contact. It takes 2 minutes and no card is needed.",
+      "s2Tag": "Up to 2 working days",
+      "s2Title": "See your website",
+      "s2Desc": "You get a link to your business’s home page, ready to open on your phone.",
+      "s3Tag": "Within 48h",
+      "s3Title": "Like it? It goes live",
+      "s3Desc": "Pick a plan, send your photos and texts, and the site is published on your domain.",
       "b1": "From €29 per month, domain and hosting included",
       "b2": "WhatsApp button, map, services and prices",
       "b3": "Changes included every month",
@@ -61,7 +70,7 @@
       "items": {
         "local": {
           "title": "Websites for local businesses",
-          "desc": "A page or site with services, prices, WhatsApp and a map. Ready in 5 to 7 working days, from €29/month.",
+          "desc": "A page or site with services, prices, WhatsApp and a map. Live within 48 hours of approving the draft, from €29/month.",
           "tag": "Express"
         },
         "crm": {

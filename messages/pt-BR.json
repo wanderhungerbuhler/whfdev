@@ -28,7 +28,7 @@
       "lede": "Há 14 anos desenhamos e construímos produtos digitais: do site do negócio do bairro aos apps da SIC Notícias e do Expresso. Estúdio enxuto, decisões rápidas, entregas no prazo.",
       "doorLocalTag": "WHFDEV Express",
       "doorLocalTitle": "Tenho um negócio local",
-      "doorLocalDesc": "Site pronto em 5 a 7 dias úteis, a partir de €29/mês. Você vê o rascunho antes de pagar.",
+      "doorLocalDesc": "Você vê o rascunho antes de pagar. Se gostar, o site fica no ar em até 48h, a partir de €29/mês.",
       "doorLocalCta": "Pedir rascunho grátis",
       "doorCustomTag": "Estúdio",
       "doorCustomTitle": "Preciso de algo sob medida",
@@ -36,7 +36,7 @@
       "doorCustomCta": "Iniciar um projeto",
       "metaYears": "anos no ofício",
       "metaProjects": "produtos enviados",
-      "metaDays": "dias úteis para um site Express",
+      "metaOnline": "para o site Express ficar no ar",
       "metaPrice": "por mês, domínio e hospedagem incluídos"
     },
     "marquee": {
@@ -46,7 +46,16 @@
       "eyebrow": "WHFDEV Express · Negócios locais",
       "titlePre": "Veja o seu site",
       "titleEm": "antes de pagar.",
-      "lede": "Fazemos um rascunho grátis da página inicial do seu negócio. Se gostar, ele fica no ar em 5 a 7 dias úteis. Se não gostar, não paga nada.",
+      "lede": "Fazemos um rascunho grátis da página inicial do seu negócio. Se gostar, ele fica no ar em até 48 horas. Se não gostar, não paga nada.",
+      "s1Tag": "Grátis",
+      "s1Title": "Peça o rascunho",
+      "s1Desc": "Informe o nome do negócio e um contato. Leva 2 minutos e não pede cartão.",
+      "s2Tag": "Até 2 dias úteis",
+      "s2Title": "Veja o seu site",
+      "s2Desc": "Você recebe um link com a página inicial do seu negócio, para abrir no celular.",
+      "s3Tag": "Até 48h",
+      "s3Title": "Gostou? Fica no ar",
+      "s3Desc": "Escolha o plano, envie fotos e textos e o site fica publicado no seu domínio.",
       "b1": "A partir de €29 por mês, com domínio e hospedagem incluídos",
       "b2": "Botão de WhatsApp, mapa, serviços e preços",
       "b3": "Alterações incluídas todos os meses",
@@ -61,7 +70,7 @@
       "items": {
         "local": {
           "title": "Sites para negócios locais",
-          "desc": "Página ou site com serviços, preços, WhatsApp e mapa. Pronto em 5 a 7 dias úteis, a partir de €29/mês.",
+          "desc": "Página ou site com serviços, preços, WhatsApp e mapa. No ar em até 48h depois de aprovar o rascunho, a partir de €29/mês.",
           "tag": "Express"
         },
         "crm": {

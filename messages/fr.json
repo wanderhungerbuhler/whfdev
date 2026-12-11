@@ -28,7 +28,7 @@
       "lede": "Depuis 14 ans, nous concevons et construisons des produits numériques : du site du commerce de quartier aux applications de SIC Notícias et d’Expresso. Studio compact, décisions rapides, livraisons à temps.",
       "doorLocalTag": "WHFDEV Express",
       "doorLocalTitle": "J’ai un commerce local",
-      "doorLocalDesc": "Site prêt en 5 à 7 jours ouvrés, à partir de 29 €/mois. Vous voyez la maquette avant de payer.",
+      "doorLocalDesc": "Vous voyez la maquette avant de payer. Si elle vous plaît, le site est en ligne sous 48 h, à partir de 29 €/mois.",
       "doorLocalCta": "Demander une maquette gratuite",
       "doorCustomTag": "Studio",
       "doorCustomTitle": "J’ai besoin de sur-mesure",
@@ -36,7 +36,7 @@
       "doorCustomCta": "Démarrer un projet",
       "metaYears": "années d’expérience",
       "metaProjects": "produits livrés",
-      "metaDays": "jours ouvrés pour un site Express",
+      "metaOnline": "pour mettre un site Express en ligne",
       "metaPrice": "par mois, domaine et hébergement inclus"
     },
     "marquee": {
@@ -46,7 +46,16 @@
       "eyebrow": "WHFDEV Express · Commerces locaux",
       "titlePre": "Voyez votre site",
       "titleEm": "avant de payer.",
-      "lede": "Nous réalisons gratuitement une maquette de la page d’accueil de votre activité. Si elle vous plaît, le site est en ligne en 5 à 7 jours ouvrés. Sinon, vous ne payez rien.",
+      "lede": "Nous réalisons gratuitement une maquette de la page d’accueil de votre activité. Si elle vous plaît, le site est en ligne sous 48 heures. Sinon, vous ne payez rien.",
+      "s1Tag": "Gratuit",
+      "s1Title": "Demandez la maquette",
+      "s1Desc": "Indiquez le nom de votre activité et un contact. Cela prend 2 minutes, sans carte bancaire.",
+      "s2Tag": "Sous 2 jours ouvrés",
+      "s2Title": "Découvrez votre site",
+      "s2Desc": "Vous recevez un lien vers la page d’accueil de votre activité, à ouvrir sur votre téléphone.",
+      "s3Tag": "Sous 48 h",
+      "s3Title": "Elle vous plaît ? Le site est en ligne",
+      "s3Desc": "Choisissez l’offre, envoyez photos et textes : le site est publié sur votre domaine.",
       "b1": "À partir de 29 € par mois, domaine et hébergement inclus",
       "b2": "Bouton WhatsApp, carte, services et tarifs",
       "b3": "Modifications incluses chaque mois",
@@ -61,7 +70,7 @@
       "items": {
         "local": {
           "title": "Sites pour commerces locaux",
-          "desc": "Une page ou un site avec services, tarifs, WhatsApp et carte. Prêt en 5 à 7 jours ouvrés, à partir de 29 €/mois.",
+          "desc": "Une page ou un site avec services, tarifs, WhatsApp et carte. En ligne sous 48 h après validation de la maquette, à partir de 29 €/mois.",
           "tag": "Express"
         },
         "crm": {

@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 
 type Direction = 'up' | 'left' | 'right' | 'fade'
 
@@ -11,6 +11,11 @@ const offset: Record<Direction, { x?: number; y?: number }> = {
   right: { x: 24 },
   fade: {},
 }
+
+// 'static' is the server-rendered state: content is visible without waiting
+// for JavaScript. Only elements still below the fold after hydration are
+// hidden and then animated in when they reach the viewport.
+type Phase = 'static' | 'hidden' | 'shown'
 
 export function Reveal({
   children,
@@ -28,6 +33,27 @@ export function Reveal({
   as?: 'div' | 'section' | 'article' | 'li' | 'span'
 }) {
   const shouldReduce = useReducedMotion()
+  const ref = useRef<HTMLDivElement>(null)
+  const [phase, setPhase] = useState<Phase>('static')
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || shouldReduce) return
+    if (el.getBoundingClientRect().top < window.innerHeight) return
+
+    setPhase('hidden')
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setPhase('shown')
+          io.disconnect()
+        }
+      },
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [shouldReduce])
 
   if (shouldReduce) {
     const Tag = as as 'div'
@@ -43,15 +69,15 @@ export function Reveal({
 
   return (
     <MotionTag
+      ref={ref}
       className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{
-        duration,
-        delay,
-        ease: [0.2, 0.7, 0.2, 1],
-      }}
+      initial={false}
+      animate={phase === 'hidden' ? 'hidden' : 'visible'}
+      transition={
+        phase === 'shown'
+          ? { duration, delay, ease: [0.2, 0.7, 0.2, 1] }
+          : { duration: 0 }
+      }
       variants={variants}
     >
       {children}

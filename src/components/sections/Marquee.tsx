@@ -23,6 +23,7 @@ export function Marquee() {
               alt={logo.alt}
               width={logo.w}
               quality={100}
+              loading="eager"
               className="h-6 w-auto opacity-50 grayscale transition hover:opacity-90 hover:grayscale-0 sm:h-8"
             />
           ))}

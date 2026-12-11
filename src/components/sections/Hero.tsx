@@ -83,7 +83,7 @@ export function Hero() {
         <dl className="mt-12 grid w-full max-w-4xl grid-cols-2 gap-x-2 gap-y-6 border-t border-rule-soft pt-6 sm:mt-16 sm:grid-cols-4 sm:gap-8 sm:pt-8">
           <Meta value="14" label={t('metaYears')} />
           <Meta value="1000+" label={t('metaProjects')} />
-          <Meta value="5–7" label={t('metaDays')} />
+          <Meta value="48h" label={t('metaOnline')} />
           <Meta value="€29" label={t('metaPrice')} />
         </dl>
       </div>
