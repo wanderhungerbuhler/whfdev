@@ -69,10 +69,17 @@ export async function createSignedDownloadUrl(
     .createSignedUrl(
       path,
       expiresInSeconds,
-      download ? { download } : undefined,
+      // ASCII name: Storage double-encodes accents in Content-Disposition.
+      download ? { download: safeFilename(download) } : undefined,
     )
   if (error) throw error
   return data.signedUrl
+}
+
+/** Cheap call to the Storage API; throws when the bucket is unreachable. */
+export async function pingStorage() {
+  const { error } = await client().storage.getBucket(BUCKET)
+  if (error) throw error
 }
 
 /**

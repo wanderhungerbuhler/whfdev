@@ -147,7 +147,7 @@ Sobre `@react-pdf/renderer` no projeto: foi instalado mas **não é mais usado**
 ### Setup local
 
 1. **Supabase**: criar projeto, copiar connection string (Transaction pooler, porta 6543) e colar em `DATABASE_URL`. Em Settings → API: copiar `Project URL` pra `SUPABASE_URL` e `service_role` key pra `SUPABASE_SERVICE_ROLE_KEY`. **Cuidado**: se a senha do banco tiver caracteres especiais (`@`, `:`, `/`, `?`, `#`, `&`, `%`), precisam de URL-encoding (`@` vira `%40`, etc.). Opcionalmente, defina `DIRECT_URL` apontando para a conexão direta (porta 5432) — usado só pelo `drizzle-kit` em migrations locais.
-2. **SQL**: rodar `drizzle/migrations/0001_init.sql` e depois `0002_attachments.sql` no SQL Editor do Supabase.
+2. **SQL**: rodar, em ordem, todos os arquivos de `drizzle/migrations/` (`0001_init.sql` até `0004_client_area.sql`) no SQL Editor do Supabase.
 2a. **Storage**: Storage → New bucket → nome `proposal-attachments` → marcar **Private** → Save.
 3. **GitHub OAuth**: Settings → Developer settings → OAuth Apps. Cada OAuth App aceita **um único** Callback URL, então crie **duas**:
    - `whfdev-admin (dev)` → `http://localhost:3000/api/auth/callback/github` → use no `.env.local`
@@ -159,6 +159,14 @@ Sobre `@react-pdf/renderer` no projeto: foi instalado mas **não é mais usado**
 6. **Resend**: domínio `whfdev.com` precisa estar **verificado** (Domains → Add → DKIM + SPF + Return-Path no DNS). Sem verificação, o envio retorna 403. API key em `RESEND_API_KEY`, sender em `RESEND_FROM_EMAIL`.
 
 Ver `.env.example` para a lista completa.
+
+### Banco em produção (desde 15/12/2026)
+
+- Projeto Supabase `whfdev` (região `eu-west-1`, plano Free) na conta `talkto@whfdev.com`. O projeto anterior (us-east-1) deixou de existir e os dados dele não foram recuperados; o novo começou vazio com as migrações `0001`–`0004` e o bucket privado `proposal-attachments`.
+- `SUPABASE_SERVICE_ROLE_KEY` guarda a *secret key* nova (`sb_secret_…`), não a `service_role` antiga.
+- Todas as tabelas têm RLS ligado e sem políticas, e `anon`/`authenticated` não têm permissões: só o servidor (dono das tabelas) lê e escreve.
+- O plano Free pausa o projeto depois de 1 semana sem uso. `vercel.json` agenda `GET /api/cron/keepalive` uma vez por dia (uma consulta ao banco e uma chamada ao Storage); protegido por `CRON_SECRET`. Se o banco cair, ver primeiro os logs desse cron na Vercel.
+- `vercel.json` põe as funções em `dub1` (Dublin), ao lado do banco.
 
 ### Migrations
 
