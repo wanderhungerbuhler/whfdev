@@ -66,7 +66,7 @@ export async function POST(req: Request, { params }: Ctx) {
     return NextResponse.json({ error: 'not_uploaded' }, { status: 400 })
   }
   if (size > LIMITS.maxFileBytes) {
-    await removeObject(storagePath).catch(() => {})
+    await removeObject(storagePath).catch(() => undefined)
     return NextResponse.json({ error: 'file_too_big' }, { status: 400 })
   }
 
@@ -75,7 +75,7 @@ export async function POST(req: Request, { params }: Ctx) {
     .from(clientFiles)
     .where(eq(clientFiles.clientId, client.id))
   if (n >= LIMITS.maxFiles) {
-    await removeObject(storagePath).catch(() => {})
+    await removeObject(storagePath).catch(() => undefined)
     return NextResponse.json({ error: 'too_many_files' }, { status: 400 })
   }
 
