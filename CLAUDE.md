@@ -138,6 +138,8 @@ src/
 drizzle/migrations/
   0001_init.sql               # Schema inicial
   0002_attachments.sql        # attachments table + brief nullable
+  0003_payments.sql           # payments + colunas de pagamento nas propostas
+  0004_client_area.sql        # área do cliente: clients, client_files, client_requests
 ```
 
 Sobre `@react-pdf/renderer` no projeto: foi instalado mas **não é mais usado** pelo admin (upload-driven). A skill CLI em `~/.claude/skills/whfdev-proposal/` ainda usa pra gerar PDFs por conversa.
@@ -172,6 +174,19 @@ npx drizzle-kit push    # dev
 ### Skill `whfdev-proposal`
 
 A skill global em `~/.claude/skills/whfdev-proposal/` é o caminho **alternativo** pra gerar PDFs via CLI/conversa. Os componentes React-PDF são duplicados em `src/lib/proposal/` (sincronizados manualmente). Se mexer num lado, replicar no outro.
+
+## Área do cliente (WHFDEV Express, dez/2026)
+
+Página privada por cliente em `/cliente/[token]` (sem login, só português de Portugal, tema claro, `noindex` + `X-Robots-Tag` + `Referrer-Policy: no-referrer`; fora do menu e do sitemap). O cliente preenche o briefing, envia logótipo e fotos, escolhe o domínio (2–3 nomes + dados do titular) e pede alterações.
+
+- Tabelas (migração `0004_client_area.sql`, só acrescenta; RLS ligado sem políticas): `clients` (slug, plano `essencial|negocio|unico`, fase `briefing|producao|online|encerrado`, `public_token`, `briefing` e `domain` em JSON), `client_files`, `client_requests`.
+- Ficheiros: mesmo bucket privado das propostas, em `clients/<id>/…`, com URL assinado (browser → Storage). O servidor confere tipo (lista em `client-area-shared.ts`), tamanho real (20 MB) e limite de 40 por cliente. Ficheiros de clientes nunca são servidos a partir do nosso domínio: sempre redirecionamento para URL assinado.
+- Código: `src/lib/client-area-shared.ts` (tipos, limites, validação, NIF; usado no servidor e no browser), `src/lib/client-area.ts` (consultas, quota de pedidos, aviso por e-mail), `src/app/cliente/[token]/` (`page.tsx`, `texts.ts`), `src/components/client-area/`, `src/app/api/cliente/[token]/{briefing,domain,files,requests}`.
+- Admin: `/admin/clients` (lista + criar link) e `/admin/clients/[id]` (o que o cliente enviou, plano, fase, estado dos pedidos, apagar cliente e ficheiros). API em `src/app/api/admin/clients/`.
+- Pedidos: antes de `online` contam como rondas de ajustes (2); depois, como alterações do mês (Essencial 1, Negócio 3, por mês civil de Lisboa). Acima do incluído o pedido entra na mesma e o painel marca "Fora do plano".
+- Fase `encerrado`: a página fica só de leitura e a API recusa escritas (403).
+- Aviso interno por e-mail (Resend → `CONTACT_TO_EMAIL`) no primeiro envio do briefing, do domínio e em cada pedido; sem dados pessoais no e-mail.
+- O repositório é público: dados de clientes ficam só na base de dados e no bucket privado.
 
 ## Ebook "Seus primeiros agentes de IA" (projeto ebook-ia, nov/2026)
 

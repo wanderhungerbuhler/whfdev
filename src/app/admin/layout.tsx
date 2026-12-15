@@ -107,6 +107,9 @@ function AdminNav({
           >
             Nova
           </Link>
+          <Link href="/admin/clients" className="transition hover:text-ink">
+            Clientes
+          </Link>
         </nav>
 
         {/* Profile menu */}

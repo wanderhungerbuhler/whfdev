@@ -37,9 +37,10 @@ export function safeFilename(name: string): string {
   )
 }
 
-export function objectKey(proposalId: string, filename: string): string {
+/** `prefix` is the owner folder: a proposal id, or `clients/<client id>`. */
+export function objectKey(prefix: string, filename: string): string {
   const uuid = crypto.randomUUID()
-  return `${proposalId}/${uuid}-${safeFilename(filename)}`
+  return `${prefix}/${uuid}-${safeFilename(filename)}`
 }
 
 /**
@@ -54,16 +55,34 @@ export async function createSignedUploadUrl(path: string) {
   return { token: data.token, path: data.path, signedUrl: data.signedUrl }
 }
 
-/** Signed download URL, valid for `expiresInSeconds`. */
+/**
+ * Signed download URL, valid for `expiresInSeconds`. Pass `download` (a
+ * filename) to force the browser to save the file instead of rendering it.
+ */
 export async function createSignedDownloadUrl(
   path: string,
   expiresInSeconds = 300,
+  download?: string,
 ) {
   const { data, error } = await client()
     .storage.from(BUCKET)
-    .createSignedUrl(path, expiresInSeconds)
+    .createSignedUrl(
+      path,
+      expiresInSeconds,
+      download ? { download } : undefined,
+    )
   if (error) throw error
   return data.signedUrl
+}
+
+/**
+ * Real size of an uploaded object, or null when it does not exist. Used to
+ * check uploads that came through a signed URL before registering them.
+ */
+export async function objectSize(path: string): Promise<number | null> {
+  const { data, error } = await client().storage.from(BUCKET).info(path)
+  if (error || !data) return null
+  return typeof data.size === 'number' ? data.size : null
 }
 
 /** Download a file as a Node Buffer (used when attaching to Resend). */

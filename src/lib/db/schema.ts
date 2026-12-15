@@ -162,3 +162,72 @@ export type Attachment = typeof attachments.$inferSelect
 export type NewAttachment = typeof attachments.$inferInsert
 export type Payment = typeof payments.$inferSelect
 export type NewPayment = typeof payments.$inferInsert
+
+/* ---------- Área do cliente (WHFDEV Express) ---------- */
+
+/**
+ * Um cliente com área privada em /cliente/[token]: briefing, ficheiros,
+ * domínio e pedidos de alteração. O `slug` é o mesmo usado na operação
+ * (pasta e tabela de clientes), para cruzar os dados.
+ */
+export const clients = pgTable('clients', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  slug: text('slug').notNull().unique(),
+  businessName: text('business_name').notNull(),
+  contactName: text('contact_name'),
+  contactEmail: text('contact_email'),
+  /** essencial | negocio | unico */
+  plan: text('plan').notNull().default('essencial'),
+  /** briefing | producao | online | encerrado */
+  stage: text('stage').notNull().default('briefing'),
+  /** Token da página privada /cliente/[token] */
+  publicToken: text('public_token')
+    .notNull()
+    .unique()
+    .$defaultFn(() => randomToken()),
+  briefing: jsonb('briefing').$type<unknown>(),
+  briefingSubmittedAt: timestamp('briefing_submitted_at', { mode: 'date' }),
+  domain: jsonb('domain').$type<unknown>(),
+  domainSubmittedAt: timestamp('domain_submitted_at', { mode: 'date' }),
+  /** Notas internas (só /admin) */
+  notes: text('notes'),
+  createdBy: text('created_by').references(() => users.id, {
+    onDelete: 'set null',
+  }),
+  createdAt: timestamp('created_at', { mode: 'date' }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { mode: 'date' }).notNull().defaultNow(),
+})
+
+export const clientFiles = pgTable('client_files', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  clientId: uuid('client_id')
+    .notNull()
+    .references(() => clients.id, { onDelete: 'cascade' }),
+  /** logo | photo | other */
+  kind: text('kind').notNull().default('photo'),
+  filename: text('filename').notNull(),
+  mimeType: text('mime_type').notNull(),
+  sizeBytes: integer('size_bytes').notNull().default(0),
+  /** Object key inside the Supabase Storage bucket (clients/<id>/…) */
+  storagePath: text('storage_path').notNull(),
+  createdAt: timestamp('created_at', { mode: 'date' }).notNull().defaultNow(),
+})
+
+export const clientRequests = pgTable('client_requests', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  clientId: uuid('client_id')
+    .notNull()
+    .references(() => clients.id, { onDelete: 'cascade' }),
+  /** pre (ajustes antes de publicar) | monthly (alteração do mês) */
+  phase: text('phase').notNull().default('pre'),
+  message: text('message').notNull(),
+  /** new | doing | done | extra (fora do plano, orçamentado à parte) */
+  status: text('status').notNull().default('new'),
+  doneAt: timestamp('done_at', { mode: 'date' }),
+  createdAt: timestamp('created_at', { mode: 'date' }).notNull().defaultNow(),
+})
+
+export type Client = typeof clients.$inferSelect
+export type NewClient = typeof clients.$inferInsert
+export type ClientFile = typeof clientFiles.$inferSelect
+export type ClientRequest = typeof clientRequests.$inferSelect
