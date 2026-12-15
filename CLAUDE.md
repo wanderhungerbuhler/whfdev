@@ -100,7 +100,7 @@ O formulário da home compõe um e-mail estruturado e envia para `talkto@whfdev.
 Painel privado para criar, fazer preview e enviar **propostas comerciais em PDF** (via Resend) para clientes. Fica fora do `[locale]` (não traduzido).
 
 ### Stack do admin
-- **NextAuth v5** (Auth.js) — GitHub OAuth, sessão em database
+- **NextAuth v5** (Auth.js) — login com Google (produção e local) e GitHub (só local), sessão em database. Cada provedor só liga quando as duas variáveis dele existem
 - **Drizzle ORM + Postgres** — Supabase Postgres via Transaction pooler
 - **Supabase Storage** — bucket privado `proposal-attachments` pra arquivos anexos (PDF + imagens + outros)
 - **Resend** — envio com múltiplos anexos
@@ -116,7 +116,7 @@ src/
     admin/
       layout.tsx              # Nav, brand, sign-out
       page.tsx                # Lista de propostas
-      sign-in/page.tsx        # GitHub OAuth
+      sign-in/page.tsx        # Botões Google / GitHub
       proposals/
         new/page.tsx          # Form de criação
         [id]/
@@ -149,13 +149,14 @@ Sobre `@react-pdf/renderer` no projeto: foi instalado mas **não é mais usado**
 1. **Supabase**: criar projeto, copiar connection string (Transaction pooler, porta 6543) e colar em `DATABASE_URL`. Em Settings → API: copiar `Project URL` pra `SUPABASE_URL` e `service_role` key pra `SUPABASE_SERVICE_ROLE_KEY`. **Cuidado**: se a senha do banco tiver caracteres especiais (`@`, `:`, `/`, `?`, `#`, `&`, `%`), precisam de URL-encoding (`@` vira `%40`, etc.). Opcionalmente, defina `DIRECT_URL` apontando para a conexão direta (porta 5432) — usado só pelo `drizzle-kit` em migrations locais.
 2. **SQL**: rodar, em ordem, todos os arquivos de `drizzle/migrations/` (`0001_init.sql` até `0004_client_area.sql`) no SQL Editor do Supabase.
 2a. **Storage**: Storage → New bucket → nome `proposal-attachments` → marcar **Private** → Save.
-3. **GitHub OAuth**: Settings → Developer settings → OAuth Apps. Cada OAuth App aceita **um único** Callback URL, então crie **duas**:
+3. **Google (o login de produção, desde 15/12/2026)**: projeto `WHFDEV` (id `whfdev`) no Google Cloud da conta do Wander → Google Auth Platform → Clients → `WHFDEV admin`. Retornos registados: `https://www.whfdev.com/api/auth/callback/google`, `http://localhost:3000/...` e `http://localhost:3001/...`. Variáveis `GOOGLE_ID` e `GOOGLE_SECRET`. O app está em modo "Testing": só entra quem estiver em Audience → Test users **e** em `ADMIN_EMAILS`. Para dar acesso a outra pessoa, juntar o e-mail nos dois sítios.
+3a. **GitHub OAuth (opcional, só local; em produção `GITHUB_ID`/`GITHUB_SECRET` não existem)**: Settings → Developer settings → OAuth Apps. Cada OAuth App aceita **um único** Callback URL, então crie **duas**:
    - `whfdev-admin (dev)` → `http://localhost:3000/api/auth/callback/github` → use no `.env.local`
    - `whfdev-admin (prod)` → `https://whfdev.com/api/auth/callback/github` → use nas env vars do deploy
 
    Cada uma com seu próprio `GITHUB_ID`/`GITHUB_SECRET`.
 4. **AUTH_SECRET**: `openssl rand -base64 32`. Em prod defina também `AUTH_URL=https://whfdev.com` (a Vercel já injeta isso automaticamente).
-5. **ADMIN_EMAILS**: lista de e-mails GitHub permitidos (CSV). Em prod, sem isso o login falha closed.
+5. **ADMIN_EMAILS**: lista de e-mails permitidos (CSV), vale para Google e GitHub. Em prod, sem isso o login falha closed.
 6. **Resend**: domínio `whfdev.com` precisa estar **verificado** (Domains → Add → DKIM + SPF + Return-Path no DNS). Sem verificação, o envio retorna 403. API key em `RESEND_API_KEY`, sender em `RESEND_FROM_EMAIL`.
 
 Ver `.env.example` para a lista completa.
