@@ -339,3 +339,10 @@ html.theme-light {
 .theme-light .brand-logo:hover {
   opacity: 1;
 }
+/* Solid black logos (Gestal, Dra. Paloma) read heavier than the grey ones. */
+.theme-light .brand-logo.brand-logo-dark {
+  opacity: 0.5;
+}
+.theme-light .brand-logo.brand-logo-dark:hover {
+  opacity: 0.9;
+}

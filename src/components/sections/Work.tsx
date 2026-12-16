@@ -273,7 +273,7 @@ export function Work() {
                   src={b.src}
                   alt={b.alt}
                   quality={100}
-                  className="brand-logo max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0 sm:max-h-20"
+                  className={`brand-logo ${b.dark ? 'brand-logo-dark ' : ''}max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0 sm:max-h-20`}
                 />
               </li>
             ))}
