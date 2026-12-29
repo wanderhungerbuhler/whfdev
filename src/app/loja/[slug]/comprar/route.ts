@@ -13,7 +13,7 @@ const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollo
 /** URL estável de compra: cria na hora uma Checkout Session e responde 303. */
 export async function GET(req: Request, { params }: { params: { slug: string } }) {
   const product = getProduct(params.slug)
-  if (!product) return new NextResponse('Produto não encontrado.', { status: 404, headers })
+  if (!product || product.bumpOnly) return new NextResponse('Produto não encontrado.', { status: 404, headers })
   try {
     const q = new URL(req.url).searchParams
     // ?compra=<token>: oferta na página de obrigado. Se falhar, segue como compra normal.

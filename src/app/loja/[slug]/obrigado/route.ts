@@ -139,9 +139,9 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
   const token = createStoreToken(sessionId)
   const name = `<strong>${escapeHtml(product.name)}</strong>`
   const intro = product.lang === 'es' ? `${t.your}: ${name}. ${t.ready}` : `${t.your} ${name} ${t.ready}`
-  const body = `<h1 style="font-size:20px">${t.thanks}</h1><p>${intro}</p>${product.files
+  const body = `<h1 style="font-size:20px">${t.thanks}</h1><p>${intro}</p>${access.files
     .map((f, i) => button(storeDownloadUrl(token, i, product.lang), `${t.download}: ${f.label}`))
-    .join('')}<p style="font-size:13px;color:#5f5f6b">${t.keep}</p>${offerBlock(product, token)}`
+    .join('')}<p style="font-size:13px;color:#5f5f6b">${t.keep}</p>${access.bumped ? '' : offerBlock(product, token)}`
   // Vindo do e-mail só conta para quem pagou por Multibanco (nunca viu a página já paga).
   const track = q.get('origem') !== 'email' || access.multibanco
   // Sem pixel: só tira o session_id do endereço, sem pedir cookies.

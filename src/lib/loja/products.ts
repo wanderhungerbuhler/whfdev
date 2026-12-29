@@ -28,6 +28,13 @@ export type Product = {
   shortName?: string
   /** Oferta mostrada na página de obrigado depois de pagar este produto. */
   offer?: { slug: string; title: string; text: string; cta: string }
+  /**
+   * Extra com botão "Adicionar" dentro do checkout (optional_items do Stripe, que só
+   * aceita um Price já criado: metadata project=lowticket e produto=<slug do extra>).
+   */
+  bump?: { slug: string; priceId: string }
+  /** Só se vende como extra: não tem link de compra próprio. */
+  bumpOnly?: boolean
 }
 
 const list: Product[] = [
@@ -37,6 +44,7 @@ const list: Product[] = [
     priceCents: 990,
     salesUrl: 'https://fichas-de-tosquia.whfdev.com/',
     pixelId: '1785977222500481',
+    bump: { slug: 'kit-balcao-fichas', priceId: 'price_1Us9NHIaeL9KflSk9N2i3mFi' },
     background: '#0E3431',
     button: '#D9562B',
     files: [
@@ -50,6 +58,7 @@ const list: Product[] = [
     priceCents: 690,
     salesUrl: 'https://doces-da-avo.vercel.app/',
     pixelId: '29305514959077346',
+    bump: { slug: 'mesa-de-festa-sem-acucar', priceId: 'price_1Us9NGIaeL9KflSkPoj7vqG0' },
     background: '#152B52',
     button: '#C8412B',
     files: [{ file: 'Doces-da-Avo-Sem-Acucar.pdf', label: 'Doces da Avó Sem Açúcar' }],
@@ -69,6 +78,7 @@ const list: Product[] = [
       },
       { file: 'Acesso-App-Plano-de-Abertura.pdf', label: 'Acesso à app Plano de Abertura' },
     ],
+    bump: { slug: 'kit-modelos-limpeza', priceId: 'price_1Us9NEIaeL9KflSk2ng71sZs' },
     offer: {
       slug: 'kit-modelos-limpeza',
       title: 'Poupe tempo com os primeiros clientes',
@@ -137,6 +147,26 @@ const list: Product[] = [
       { file: 'Bonus-2-Kit-Festa-Imprimivel.pdf', label: 'Bónus: Kit Festa para imprimir' },
     ],
   },
+  {
+    slug: 'mesa-de-festa-sem-acucar',
+    name: 'Mesa de Festa Sem Açúcar',
+    bumpOnly: true,
+    priceCents: 490,
+    salesUrl: 'https://doces-da-avo.vercel.app/',
+    background: '#152B52',
+    button: '#C8412B',
+    files: [{ file: 'Mesa-de-Festa-Sem-Acucar.pdf', label: 'Mesa de Festa Sem Açúcar' }],
+  },
+  {
+    slug: 'kit-balcao-fichas',
+    name: 'Kit Balcão: fichas de atendimento para banho e tosquia',
+    bumpOnly: true,
+    priceCents: 490,
+    salesUrl: 'https://fichas-de-tosquia.whfdev.com/',
+    background: '#0E3431',
+    button: '#D9562B',
+    files: [{ file: 'Kit-Balcao-Fichas-de-Atendimento.pdf', label: 'Kit Balcão: fichas de atendimento' }],
+  },
 ]
 
 export function getProduct(slug: string | null | undefined): Product | null {
@@ -160,5 +190,11 @@ export const formatEur = (cents: number) => `${(cents / 100).toFixed(2).replace(
 /** Garantia comercial de 15 dias (decisão de 29/12/2026): os produtos com página de venda. */
 export const hasGuarantee = (p: Product) =>
   ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'limpeza-espanha', 'limpeza-eua', 'fritas-de-cookie-pt'].includes(p.slug)
+
+/** Ficheiros a entregar, pela ordem dos links: os do produto e depois os do extra comprado. */
+export function deliveryFiles(p: Product, withBump: boolean) {
+  const extra = withBump ? getProduct(p.bump?.slug) : null
+  return [p, ...(extra ? [extra] : [])].flatMap((owner) => owner.files.map((f) => ({ ...f, owner })))
+}
 
 export const blobPath = (p: Product, file: string) => `loja/${p.slug}/${file}`

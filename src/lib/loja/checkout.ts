@@ -1,23 +1,24 @@
 import 'server-only'
 
-import { hasGuarantee, type Product, productImage, STORE_PROJECT } from '@/lib/loja/products'
+import { deliveryFiles, hasGuarantee, type Product, productImage, STORE_PROJECT } from '@/lib/loja/products'
 import { stripe } from '@/lib/stripe'
 
 const submitNotice = (p: Product) => {
+  const onlyPdf = deliveryFiles(p, true).every((f) => f.file.endsWith('.pdf'))
   if (p.lang === 'es') {
-    const waiver = `Al pagar, pides el acceso inmediato ${p.files.every((f) => f.file.endsWith('.pdf')) ? 'al PDF' : 'a los archivos'} y renuncias a los 14 días de desistimiento. IVA incluido.`
+    const waiver = `Al pagar, pides el acceso inmediato ${onlyPdf ? 'al PDF' : 'a los archivos'} y renuncias a los 14 días de desistimiento. IVA incluido.`
     return hasGuarantee(p)
       ? `Garantía de 15 días: responde al email de la compra y te devolvemos el dinero. ${waiver}`
       : waiver
   }
   if (p.lang === 'br') {
-    const what = p.files.every((f) => f.file.endsWith('.pdf')) ? 'ao PDF' : 'aos arquivos'
+    const what = onlyPdf ? 'ao PDF' : 'aos arquivos'
     const waiver = `Ao pagar, você pede o acesso imediato ${what} e abre mão do prazo de 14 dias para desistência.`
     return hasGuarantee(p)
       ? `Garantia de 15 dias: responda ao e-mail da compra e devolvemos o seu dinheiro. ${waiver}`
       : waiver
   }
-  const what = p.files.every((f) => f.file.endsWith('.pdf')) ? 'ao PDF' : 'aos ficheiros'
+  const what = onlyPdf ? 'ao PDF' : 'aos ficheiros'
   const waiver = `Ao pagar, pede o acesso imediato ${what} e renuncia aos 14 dias de livre resolução.${p.currency === 'usd' ? '' : ' IVA incluído.'}`
   return hasGuarantee(p)
     ? `Garantia de 15 dias: responda ao e-mail da compra e devolvemos o valor. ${waiver}`
@@ -65,6 +66,7 @@ export function createStoreSession(
         quantity: 1,
       },
     ],
+    ...(product.bump ? { optional_items: [{ price: product.bump.priceId, quantity: 1 }] } : {}),
     adaptive_pricing: { enabled: false },
     // O caminho mais curto: só e-mail e pagamento (sem telefone, campos extra, caixas ou cupão).
     locale: product.lang === 'br' ? 'pt-BR' : (product.lang ?? 'pt'),

@@ -6,13 +6,21 @@ import { FROM_EMAIL, REPLY_TO, resend } from '@/lib/email/resend'
 import { siteUrl } from '@/lib/loja/checkout'
 import { createStoreToken, DOWNLOAD_TTL_SECONDS, storeDownloadUrl, verifyStoreToken } from '@/lib/loja/download'
 import { storeDeliveryEmail } from '@/lib/loja/email'
-import { getProduct, hasGuarantee, type Product, STORE_PROJECT } from '@/lib/loja/products'
+import { deliveryFiles, getProduct, hasGuarantee, type Product, STORE_PROJECT } from '@/lib/loja/products'
 import { stripe } from '@/lib/stripe'
 
 /** Multibanco: a referência pode ser paga até 7 dias depois de a sessão ser criada. */
 const EMAIL_GRACE_SECONDS = 7 * 24 * 3600
 
 export const isStoreSession = (s: Stripe.Checkout.Session) => s.metadata?.project === STORE_PROJECT
+
+/** O comprador carregou em "Adicionar" no extra? Lê as linhas pagas da sessão. */
+async function boughtBump(sessionId: string, product: Product): Promise<boolean> {
+  const bump = product.bump
+  if (!bump) return false
+  const { data } = await stripe().checkout.sessions.listLineItems(sessionId, { limit: 10 })
+  return data.some((l) => l.price?.id === bump.priceId || l.price?.metadata?.produto === bump.slug)
+}
 
 /**
  * Entrega por e-mail, uma vez por sessão: marca `entregue_em` na sessão e usa a
@@ -28,13 +36,15 @@ export async function deliverStoreSession(sessionId: string): Promise<'sent' | '
   const to = session.customer_details?.email
   if (!to || !resend) throw new Error('loja: sem e-mail do comprador ou sem Resend')
 
+  const files = deliveryFiles(product, await boughtBump(session.id, product))
+
   // Validade calculada a partir da sessão: o e-mail é igual em todas as tentativas.
   const token = createStoreToken(session.id, session.created + EMAIL_GRACE_SECONDS + DOWNLOAD_TTL_SECONDS)
   const { subject, html, text } = storeDeliveryEmail({
     productName: product.name,
     guarantee: hasGuarantee(product),
     lang: product.lang,
-    files: product.files.map((f, i) => ({ label: f.label, url: storeDownloadUrl(token, i, product.lang) })),
+    files: files.map((f, i) => ({ label: f.label, url: storeDownloadUrl(token, i, product.lang) })),
     pageUrl: `${siteUrl()}/loja/${product.slug}/obrigado?session_id=${session.id}&origem=email`,
   })
   const r = await resend.emails.send(
@@ -74,7 +84,14 @@ export async function upsellOrigin(token: string | null) {
 }
 
 export type StoreAccess =
-  | { state: 'paid'; product: Product; amountCents: number; multibanco: boolean }
+  | {
+      state: 'paid'
+      product: Product
+      amountCents: number
+      multibanco: boolean
+      bumped: boolean
+      files: ReturnType<typeof deliveryFiles>
+    }
   | { state: 'pending'; product: Product }
   | { state: 'denied' }
 
@@ -91,8 +108,11 @@ export async function storeAccess(sessionId: string): Promise<StoreAccess> {
   if (charge && typeof charge === 'object' && (charge.refunded || charge.amount_refunded > 0)) {
     return { state: 'denied' }
   }
+  const bumped = await boughtBump(session.id, product)
   return {
     state: 'paid',
+    bumped,
+    files: deliveryFiles(product, bumped),
     product,
     amountCents: session.amount_total ?? product.priceCents,
     multibanco: charge?.payment_method_details?.type === 'multibanco',
