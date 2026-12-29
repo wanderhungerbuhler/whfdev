@@ -2,19 +2,21 @@ import 'server-only'
 
 import { siteUrl } from '@/lib/loja/checkout'
 import { BODY_STYLE, button, escapeHtml, shell } from '@/lib/loja/html'
+import type { Lang } from '@/lib/loja/products'
 
 type DeliveryEmail = {
   productName: string
   files: { label: string; url: string }[]
   pageUrl: string
   guarantee: boolean
-  lang?: 'es'
+  lang?: Lang
 }
 
 type Message = { subject: string; html: string; text: string }
 
 export function storeDeliveryEmail(opts: DeliveryEmail): Message {
   if (opts.lang === 'es') return storeDeliveryEmailEs(opts)
+  if (opts.lang === 'br') return storeDeliveryEmailBr(opts)
   const help = opts.guarantee
     ? 'Garantia de 15 dias: responda a este e-mail e devolvemos o valor. Se tiver alguma dúvida, responda também.'
     : 'Se tiver alguma dúvida, responda a este e-mail.'
@@ -59,5 +61,29 @@ function storeDeliveryEmailEs(opts: DeliveryEmail): Message {
     .map((f) => button(f.url, `Descargar: ${f.label}`))
     .join('')}<p style="font-size:13px;color:#5f5f6b">Los enlaces son válidos durante al menos 30 días. Guarda los archivos en tu móvil u ordenador. Si necesitas enlaces nuevos, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abre esta página</a>.</p><p>${help}</p>`
   const html = `<!doctype html><html lang="es-ES"><body style="${BODY_STYLE}">${shell(`${siteUrl()}/whfdev.png`, body)}</body></html>`
+  return { subject, html, text }
+}
+
+function storeDeliveryEmailBr(opts: DeliveryEmail): Message {
+  const help = opts.guarantee
+    ? 'Garantia de 15 dias: responda a este e-mail e devolvemos o seu dinheiro. Se tiver alguma dúvida, responda também.'
+    : 'Se tiver alguma dúvida, responda a este e-mail.'
+  const subject = `Seu download: ${opts.productName}`
+  const text = [
+    'Olá,',
+    '',
+    `Obrigado pela compra! Aqui está o seu "${opts.productName}".`,
+    '',
+    ...opts.files.map((f) => `${f.label}: ${f.url}`),
+    '',
+    'Os links valem por pelo menos 30 dias. Salve o arquivo no celular ou no computador.',
+    `Se precisar de novos links: ${opts.pageUrl}`,
+    '',
+    help,
+  ].join('\n')
+  const body = `<p>Olá,</p><p>Obrigado pela compra! Aqui está o seu <strong>${escapeHtml(opts.productName)}</strong>.</p>${opts.files
+    .map((f) => button(f.url, `Baixar: ${f.label}`))
+    .join('')}<p style="font-size:13px;color:#5f5f6b">Os links valem por pelo menos 30 dias. Salve o arquivo no celular ou no computador. Se precisar de novos links, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abra esta página</a>.</p><p>${help}</p>`
+  const html = `<!doctype html><html lang="pt-BR"><body style="${BODY_STYLE}">${shell(`${siteUrl()}/whfdev.png`, body)}</body></html>`
   return { subject, html, text }
 }

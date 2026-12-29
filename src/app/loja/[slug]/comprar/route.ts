@@ -28,7 +28,9 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
   const [lang, title, message, back] =
     product.lang === 'es'
       ? ['es-ES', 'Pago no disponible', 'No se ha podido abrir el pago. Inténtalo de nuevo en unos momentos.', 'Volver']
-      : ['pt-PT', 'Pagamento indisponível', 'Não foi possível abrir o pagamento. Tente novamente dentro de momentos.', 'Voltar']
+      : product.lang === 'br'
+        ? ['pt-BR', 'Pagamento indisponível', 'Não foi possível abrir o pagamento. Tente de novo em instantes.', 'Voltar']
+        : ['pt-PT', 'Pagamento indisponível', 'Não foi possível abrir o pagamento. Tente novamente dentro de momentos.', 'Voltar']
   return new NextResponse(
     `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head><body style="${BODY_STYLE}">${shell('/whfdev.png', `<p>${message}</p>${button(product.salesUrl, back)}`)}</body></html>`,
     { status: 502, headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } },

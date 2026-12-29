@@ -3,6 +3,7 @@ import 'server-only'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
 import { siteUrl } from '@/lib/loja/checkout'
+import type { Lang } from '@/lib/loja/products'
 
 /**
  * Links assinados (HMAC) dos PDFs da loja. Usa o mesmo segredo do ebook, com
@@ -32,5 +33,5 @@ export function verifyStoreToken(token: string | null, now = Date.now()): string
 }
 
 /** `lang` só escolhe a língua das mensagens de erro (ex.: link expirado). */
-export const storeDownloadUrl = (token: string, index: number, lang?: 'es') =>
+export const storeDownloadUrl = (token: string, index: number, lang?: Lang) =>
   `${siteUrl()}/api/loja/download?t=${encodeURIComponent(token)}&f=${index}${lang ? `&l=${lang}` : ''}`

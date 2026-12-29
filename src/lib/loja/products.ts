@@ -5,6 +5,9 @@
  */
 export const STORE_PROJECT = 'lowticket'
 
+/** 'es': espanhol de Espanha. 'br': português do Brasil. */
+export type Lang = 'es' | 'br'
+
 export type Product = {
   slug: string
   name: string
@@ -15,7 +18,7 @@ export type Product = {
   /** Sem pixel: a página de obrigado não mede nada nem pede cookies. */
   pixelId?: string
   /** Língua do checkout, da página de obrigado e do e-mail. Sem valor: português de Portugal. */
-  lang?: 'es'
+  lang?: Lang
   /** Cores da página de venda (--dk e --cta), usadas no checkout. */
   background: string
   button: string
@@ -109,6 +112,7 @@ const list: Product[] = [
     name: 'Como abrir uma empresa de limpeza nos EUA',
     priceCents: 990,
     currency: 'usd',
+    lang: 'br',
     pixelId: '1873957946943984',
     salesUrl: 'https://www.riacasa.pt/ebook-empresa-limpeza/us/',
     background: '#2C3D20',
@@ -118,7 +122,6 @@ const list: Product[] = [
         file: 'Como-abrir-uma-empresa-de-limpeza-nos-EUA-Edicao-EUA.pdf',
         label: 'Guia: empresa de limpeza nos EUA',
       },
-      { file: 'Acesso-App-Plano-de-Abertura.pdf', label: 'Acesso à app Plano de Abertura' },
     ],
   },
   {

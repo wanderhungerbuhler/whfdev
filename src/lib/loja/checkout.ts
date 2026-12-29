@@ -10,6 +10,13 @@ const submitNotice = (p: Product) => {
       ? `Garantía de 15 días: responde al email de la compra y te devolvemos el dinero. ${waiver}`
       : waiver
   }
+  if (p.lang === 'br') {
+    const what = p.files.every((f) => f.file.endsWith('.pdf')) ? 'ao PDF' : 'aos arquivos'
+    const waiver = `Ao pagar, você pede o acesso imediato ${what} e abre mão do prazo de 14 dias para desistência.`
+    return hasGuarantee(p)
+      ? `Garantia de 15 dias: responda ao e-mail da compra e devolvemos o seu dinheiro. ${waiver}`
+      : waiver
+  }
   const what = p.files.every((f) => f.file.endsWith('.pdf')) ? 'ao PDF' : 'aos ficheiros'
   const waiver = `Ao pagar, pede o acesso imediato ${what} e renuncia aos 14 dias de livre resolução.${p.currency === 'usd' ? '' : ' IVA incluído.'}`
   return hasGuarantee(p)
@@ -60,7 +67,7 @@ export function createStoreSession(
     ],
     adaptive_pricing: { enabled: false },
     // O caminho mais curto: só e-mail e pagamento (sem telefone, campos extra, caixas ou cupão).
-    locale: product.lang ?? 'pt',
+    locale: product.lang === 'br' ? 'pt-BR' : (product.lang ?? 'pt'),
     submit_type: 'pay',
     billing_address_collection: 'auto',
     customer_email: email,
