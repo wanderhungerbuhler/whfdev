@@ -73,7 +73,7 @@ function offerBlock(product: Product, token: string): string {
  * (mesmo cookie `whfdev-consent` do site) e uma vez por compra. O session_id sai
  * do endereço antes de o pixel carregar, para não ser enviado à Meta.
  */
-function pixelScript(o: { pixelId: string; sessionId: string; value: number; track: boolean }): string {
+function pixelScript(o: { pixelId: string; sessionId: string; value: number; currency: 'EUR' | 'USD'; track: boolean }): string {
   return `<script>(function(){
 history.replaceState(null,'',location.pathname);
 if(!${o.track})return;
@@ -83,7 +83,7 @@ if(seen())return;
 function fire(){if(seen())return;try{localStorage.setItem(key,'1')}catch(e){}
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set','autoConfig',false,'${o.pixelId}');fbq('init','${o.pixelId}');
-fbq('track','Purchase',{value:${o.value},currency:'EUR'},{eventID:'${o.sessionId}'});}
+fbq('track','Purchase',{value:${o.value},currency:'${o.currency}'},{eventID:'${o.sessionId}'});}
 var m=document.cookie.match(/(?:^|; )whfdev-consent=(granted|denied)(?:;|$)/);
 if(m){if(m[1]==='granted')fire();return;}
 var box=document.getElementById('consent');box.hidden=false;
@@ -129,7 +129,7 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
   const track = q.get('origem') !== 'email' || access.multibanco
   // Sem pixel: só tira o session_id do endereço, sem pedir cookies.
   const script = product.pixelId
-    ? banner(t) + pixelScript({ pixelId: product.pixelId, sessionId, value: access.amountCents / 100, track })
+    ? banner(t) + pixelScript({ pixelId: product.pixelId, sessionId, value: access.amountCents / 100, currency: product.currency === 'usd' ? 'USD' : 'EUR', track })
     : `<script>history.replaceState(null,'',location.pathname)</script>`
   const res = new NextResponse(page(t, body, script), { status: 200, headers: baseHeaders })
   if (fromQuery) {

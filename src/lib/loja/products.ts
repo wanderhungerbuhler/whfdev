@@ -9,6 +9,8 @@ export type Product = {
   slug: string
   name: string
   priceCents: number
+  /** Sem valor: euros. Em dólares o checkout aceita só cartão e não fala em IVA. */
+  currency?: 'usd'
   salesUrl: string
   /** Sem pixel: a página de obrigado não mede nada nem pede cookies. */
   pixelId?: string
@@ -103,6 +105,23 @@ const list: Product[] = [
     ],
   },
   {
+    slug: 'limpeza-eua',
+    name: 'Como abrir uma empresa de limpeza nos EUA',
+    priceCents: 990,
+    currency: 'usd',
+    pixelId: '1873957946943984',
+    salesUrl: 'https://www.riacasa.pt/ebook-empresa-limpeza/us/',
+    background: '#2C3D20',
+    button: '#4A612C',
+    files: [
+      {
+        file: 'Como-abrir-uma-empresa-de-limpeza-nos-EUA-Edicao-EUA.pdf',
+        label: 'Guia: empresa de limpeza nos EUA',
+      },
+      { file: 'Acesso-App-Plano-de-Abertura.pdf', label: 'Acesso à app Plano de Abertura' },
+    ],
+  },
+  {
     slug: 'fritas-de-cookie-pt',
     name: 'Fritas de Cookie',
     priceCents: 990,
@@ -135,8 +154,8 @@ export const contentType = (file: string) =>
 
 export const formatEur = (cents: number) => `${(cents / 100).toFixed(2).replace('.', ',')} €`
 
-/** Garantia comercial de 15 dias (decisão de 29/12/2026): os 4 produtos com página de venda. */
+/** Garantia comercial de 15 dias (decisão de 29/12/2026): os produtos com página de venda. */
 export const hasGuarantee = (p: Product) =>
-  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'limpeza-espanha', 'fritas-de-cookie-pt'].includes(p.slug)
+  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'limpeza-espanha', 'limpeza-eua', 'fritas-de-cookie-pt'].includes(p.slug)
 
 export const blobPath = (p: Product, file: string) => `loja/${p.slug}/${file}`
