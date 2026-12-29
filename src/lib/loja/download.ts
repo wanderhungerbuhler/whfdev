@@ -31,5 +31,6 @@ export function verifyStoreToken(token: string | null, now = Date.now()): string
   return sessionId && Number(exp) * 1000 > now ? sessionId : null
 }
 
-export const storeDownloadUrl = (token: string, index: number) =>
-  `${siteUrl()}/api/loja/download?t=${encodeURIComponent(token)}&f=${index}`
+/** `lang` só escolhe a língua das mensagens de erro (ex.: link expirado). */
+export const storeDownloadUrl = (token: string, index: number, lang?: 'es') =>
+  `${siteUrl()}/api/loja/download?t=${encodeURIComponent(token)}&f=${index}${lang ? `&l=${lang}` : ''}`

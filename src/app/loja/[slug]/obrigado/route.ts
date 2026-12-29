@@ -17,8 +17,37 @@ const baseHeaders = {
   'Referrer-Policy': 'no-referrer',
 }
 
-const page = (body: string, script = '') =>
-  `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Obrigado</title></head><body style="${BODY_STYLE}">${shell('/whfdev.png', body)}${script}</body></html>`
+const TEXTS = {
+  pt: {
+    lang: 'pt-PT',
+    title: 'Obrigado',
+    invalid: 'Link inválido. Use o link do e-mail da sua compra.',
+    retry: 'Não conseguimos confirmar a compra neste momento. Atualize a página dentro de instantes.',
+    pendingTitle: 'Obrigado!',
+    pending: 'O pagamento ainda não está confirmado. O seu download chega por e-mail assim que o pagamento for feito (no Multibanco, depois de pagar a referência).',
+    thanks: 'Obrigado pela compra!',
+    your: 'O seu',
+    ready: 'está pronto. Também enviamos os links para o seu e-mail.',
+    download: 'Descarregar',
+    keep: 'Guarde os ficheiros no seu telemóvel ou computador.',
+  },
+  es: {
+    lang: 'es-ES',
+    title: 'Gracias',
+    invalid: 'Enlace no válido. Usa el enlace del email de tu compra.',
+    retry: 'No hemos podido confirmar la compra en este momento. Actualiza la página en unos instantes.',
+    pendingTitle: '¡Gracias!',
+    pending: 'El pago todavía no está confirmado. La descarga llegará por email en cuanto se complete el pago.',
+    thanks: '¡Gracias por tu compra!',
+    your: 'Ya tienes listo',
+    ready: 'También te hemos enviado los enlaces por email.',
+    download: 'Descargar',
+    keep: 'Guarda los archivos en tu móvil u ordenador.',
+  },
+}
+
+const page = (t: (typeof TEXTS)['pt'], body: string, script = '') =>
+  `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${t.title}</title></head><body style="${BODY_STYLE}">${shell('/whfdev.png', body)}${script}</body></html>`
 
 const BANNER = `<div id="consent" hidden style="max-width:560px;margin:16px auto 0;background:#fff;border:1px solid #e4e4ea;border-radius:12px;padding:16px 20px;font-size:13px;line-height:20px">Podemos usar cookies de medição e publicidade (Meta e Google) para saber que anúncios funcionam? <a href="/pt-PT/legal/cookies" style="color:#1f1f24">Política de Cookies</a><p style="margin:12px 0 0"><button id="no" style="padding:8px 18px;border-radius:999px;border:1px solid #ccc;background:#fff;margin-right:8px">Recusar</button><button id="yes" style="padding:8px 18px;border-radius:999px;border:0;background:#1f1f24;color:#fff">Aceitar</button></p></div>`
 
@@ -60,8 +89,9 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
   const q = req.nextUrl.searchParams
   const fromQuery = q.get('session_id')
   const sessionId = fromQuery ?? req.cookies.get(COOKIE)?.value ?? ''
+  const t = TEXTS[getProduct(params.slug)?.lang ?? 'pt']
   const invalid = () =>
-    new NextResponse(page('<p>Link inválido. Use o link do e-mail da sua compra.</p>'), { status: 400, headers: baseHeaders })
+    new NextResponse(page(t, `<p>${t.invalid}</p>`), { status: 400, headers: baseHeaders })
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return invalid()
 
   const access = await storeAccess(sessionId).catch((err) => {
@@ -69,28 +99,31 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
     return null
   })
   if (!access) {
-    return new NextResponse(page('<p>Não conseguimos confirmar a compra neste momento. Atualize a página dentro de instantes.</p>'), { status: 503, headers: baseHeaders })
+    return new NextResponse(page(t, `<p>${t.retry}</p>`), { status: 503, headers: baseHeaders })
   }
   if (access.state === 'denied' || access.product.slug !== params.slug) return invalid()
 
   if (access.state === 'pending') {
     return new NextResponse(
-      page('<h1 style="font-size:20px">Obrigado!</h1><p>O pagamento ainda não está confirmado. O seu download chega por e-mail assim que o pagamento for feito (no Multibanco, depois de pagar a referência).</p>'),
+      page(t, `<h1 style="font-size:20px">${t.pendingTitle}</h1><p>${t.pending}</p>`),
       { status: 200, headers: baseHeaders },
     )
   }
 
   const { product } = access
   const token = createStoreToken(sessionId)
-  const body = `<h1 style="font-size:20px">Obrigado pela compra!</h1><p>O seu <strong>${escapeHtml(product.name)}</strong> está pronto. Também enviamos os links para o seu e-mail.</p>${product.files
-    .map((f, i) => button(storeDownloadUrl(token, i), `Descarregar: ${f.label}`))
-    .join('')}<p style="font-size:13px;color:#5f5f6b">Guarde os ficheiros no seu telemóvel ou computador.</p>${offerBlock(product, token)}`
+  const name = `<strong>${escapeHtml(product.name)}</strong>`
+  const intro = product.lang === 'es' ? `${t.your}: ${name}. ${t.ready}` : `${t.your} ${name} ${t.ready}`
+  const body = `<h1 style="font-size:20px">${t.thanks}</h1><p>${intro}</p>${product.files
+    .map((f, i) => button(storeDownloadUrl(token, i, product.lang), `${t.download}: ${f.label}`))
+    .join('')}<p style="font-size:13px;color:#5f5f6b">${t.keep}</p>${offerBlock(product, token)}`
   // Vindo do e-mail só conta para quem pagou por Multibanco (nunca viu a página já paga).
   const track = q.get('origem') !== 'email' || access.multibanco
-  const script =
-    BANNER +
-    pixelScript({ pixelId: product.pixelId, sessionId, value: access.amountCents / 100, track })
-  const res = new NextResponse(page(body, script), { status: 200, headers: baseHeaders })
+  // Sem pixel: só tira o session_id do endereço, sem pedir cookies.
+  const script = product.pixelId
+    ? BANNER + pixelScript({ pixelId: product.pixelId, sessionId, value: access.amountCents / 100, track })
+    : `<script>history.replaceState(null,'',location.pathname)</script>`
+  const res = new NextResponse(page(t, body, script), { status: 200, headers: baseHeaders })
   if (fromQuery) {
     res.cookies.set(COOKIE, sessionId, {
       httpOnly: true,

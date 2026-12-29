@@ -33,7 +33,8 @@ export async function deliverStoreSession(sessionId: string): Promise<'sent' | '
   const { subject, html, text } = storeDeliveryEmail({
     productName: product.name,
     guarantee: hasGuarantee(product),
-    files: product.files.map((f, i) => ({ label: f.label, url: storeDownloadUrl(token, i) })),
+    lang: product.lang,
+    files: product.files.map((f, i) => ({ label: f.label, url: storeDownloadUrl(token, i, product.lang) })),
     pageUrl: `${siteUrl()}/loja/${product.slug}/obrigado?session_id=${session.id}&origem=email`,
   })
   const r = await resend.emails.send(

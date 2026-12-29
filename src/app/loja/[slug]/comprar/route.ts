@@ -25,8 +25,12 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
   } catch (err) {
     console.error('[loja] criação da sessão falhou', product.slug, err)
   }
+  const [lang, title, message, back] =
+    product.lang === 'es'
+      ? ['es-ES', 'Pago no disponible', 'No se ha podido abrir el pago. Inténtalo de nuevo en unos momentos.', 'Volver']
+      : ['pt-PT', 'Pagamento indisponível', 'Não foi possível abrir o pagamento. Tente novamente dentro de momentos.', 'Voltar']
   return new NextResponse(
-    `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pagamento indisponível</title></head><body style="${BODY_STYLE}">${shell('/whfdev.png', `<p>Não foi possível abrir o pagamento. Tente novamente dentro de momentos.</p>${button(product.salesUrl, 'Voltar')}`)}</body></html>`,
+    `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head><body style="${BODY_STYLE}">${shell('/whfdev.png', `<p>${message}</p>${button(product.salesUrl, back)}`)}</body></html>`,
     { status: 502, headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } },
   )
 }

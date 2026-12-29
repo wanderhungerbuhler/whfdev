@@ -1,5 +1,5 @@
 /**
- * Produtos digitais de Portugal vendidos em /loja/<slug>/comprar.
+ * Produtos digitais de Portugal e Espanha vendidos em /loja/<slug>/comprar.
  * Para mudar um preço, mude `priceCents` (cêntimos de euro, IVA incluído) e publique.
  * Os PDFs ficam no Vercel Blob PRIVADO em loja/<slug>/<ficheiro> (nunca no repositório).
  */
@@ -10,7 +10,10 @@ export type Product = {
   name: string
   priceCents: number
   salesUrl: string
-  pixelId: string
+  /** Sem pixel: a página de obrigado não mede nada nem pede cookies. */
+  pixelId?: string
+  /** Língua do checkout, da página de obrigado e do e-mail. Sem valor: português de Portugal. */
+  lang?: 'es'
   /** Cores da página de venda (--dk e --cta), usadas no checkout. */
   background: string
   button: string
@@ -86,6 +89,19 @@ const list: Product[] = [
     ],
   },
   {
+    slug: 'limpeza-espanha',
+    name: 'Cómo abrir una empresa de limpieza en España',
+    lang: 'es',
+    priceCents: 1490,
+    salesUrl: 'https://www.riacasa.pt/ebook-empresa-limpeza/es/',
+    background: '#2C3D20',
+    button: '#4A612C',
+    files: [
+      { file: 'Como-abrir-una-empresa-de-limpieza-en-Espana.pdf', label: 'Ebook: empresa de limpieza en España' },
+      { file: 'Acceso-App-Plan-de-apertura.pdf', label: 'Acceso a la app Plan de apertura' },
+    ],
+  },
+  {
     slug: 'fritas-de-cookie-pt',
     name: 'Fritas de Cookie',
     priceCents: 990,
@@ -120,6 +136,6 @@ export const formatEur = (cents: number) => `${(cents / 100).toFixed(2).replace(
 
 /** Garantia comercial de 15 dias (decisão de 29/12/2026): os 4 produtos com página de venda. */
 export const hasGuarantee = (p: Product) =>
-  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'fritas-de-cookie-pt'].includes(p.slug)
+  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'limpeza-espanha', 'fritas-de-cookie-pt'].includes(p.slug)
 
 export const blobPath = (p: Product, file: string) => `loja/${p.slug}/${file}`

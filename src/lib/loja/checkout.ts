@@ -4,6 +4,12 @@ import { hasGuarantee, type Product, productImage, STORE_PROJECT } from '@/lib/l
 import { stripe } from '@/lib/stripe'
 
 const submitNotice = (p: Product) => {
+  if (p.lang === 'es') {
+    const waiver = `Al pagar, pides el acceso inmediato ${p.files.every((f) => f.file.endsWith('.pdf')) ? 'al PDF' : 'a los archivos'} y renuncias a los 14 días de desistimiento. IVA incluido.`
+    return hasGuarantee(p)
+      ? `Garantía de 15 días: responde al email de la compra y te devolvemos el dinero. ${waiver}`
+      : waiver
+  }
   const what = p.files.every((f) => f.file.endsWith('.pdf')) ? 'ao PDF' : 'aos ficheiros'
   const waiver = `Ao pagar, pede o acesso imediato ${what} e renuncia aos 14 dias de livre resolução. IVA incluído.`
   return hasGuarantee(p)
@@ -53,7 +59,7 @@ export function createStoreSession(
     ],
     adaptive_pricing: { enabled: false },
     // O caminho mais curto: só e-mail e pagamento (sem telefone, campos extra, caixas ou cupão).
-    locale: 'pt',
+    locale: product.lang ?? 'pt',
     submit_type: 'pay',
     billing_address_collection: 'auto',
     customer_email: email,

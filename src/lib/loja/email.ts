@@ -8,7 +8,9 @@ export function storeDeliveryEmail(opts: {
   files: { label: string; url: string }[]
   pageUrl: string
   guarantee: boolean
+  lang?: 'es'
 }) {
+  if (opts.lang === 'es') return storeDeliveryEmailEs(opts)
   const help = opts.guarantee
     ? 'Garantia de 15 dias: responda a este e-mail e devolvemos o valor. Se tiver alguma dúvida, responda também.'
     : 'Se tiver alguma dúvida, responda a este e-mail.'
@@ -29,5 +31,29 @@ export function storeDeliveryEmail(opts: {
     .map((f) => button(f.url, `Descarregar: ${f.label}`))
     .join('')}<p style="font-size:13px;color:#5f5f6b">Os links são válidos por, pelo menos, 30 dias. Guarde os ficheiros no seu telemóvel ou computador. Se precisar de novos links, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abra esta página</a>.</p><p>${help}</p>`
   const html = `<!doctype html><html lang="pt-PT"><body style="${BODY_STYLE}">${shell(`${siteUrl()}/whfdev.png`, body)}</body></html>`
+  return { subject, html, text }
+}
+
+function storeDeliveryEmailEs(opts: Parameters<typeof storeDeliveryEmail>[0]) {
+  const help = opts.guarantee
+    ? 'Garantía de 15 días: responde a este email y te devolvemos el dinero. Si tienes alguna duda, responde también.'
+    : 'Si tienes alguna duda, responde a este email.'
+  const subject = `Tu descarga: ${opts.productName}`
+  const text = [
+    'Hola:',
+    '',
+    `¡Gracias por tu compra! Aquí tienes "${opts.productName}".`,
+    '',
+    ...opts.files.map((f) => `${f.label}: ${f.url}`),
+    '',
+    'Los enlaces son válidos durante al menos 30 días. Guarda los archivos en tu móvil u ordenador.',
+    `Si necesitas enlaces nuevos: ${opts.pageUrl}`,
+    '',
+    help,
+  ].join('\n')
+  const body = `<p>Hola:</p><p>¡Gracias por tu compra! Aquí tienes <strong>${escapeHtml(opts.productName)}</strong>.</p>${opts.files
+    .map((f) => button(f.url, `Descargar: ${f.label}`))
+    .join('')}<p style="font-size:13px;color:#5f5f6b">Los enlaces son válidos durante al menos 30 días. Guarda los archivos en tu móvil u ordenador. Si necesitas enlaces nuevos, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abre esta página</a>.</p><p>${help}</p>`
+  const html = `<!doctype html><html lang="es-ES"><body style="${BODY_STYLE}">${shell(`${siteUrl()}/whfdev.png`, body)}</body></html>`
   return { subject, html, text }
 }
