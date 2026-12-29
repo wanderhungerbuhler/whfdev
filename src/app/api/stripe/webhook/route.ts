@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import type Stripe from 'stripe'
 
 import { EBOOK_PROJECT, handleEbookSession } from '@/lib/ebook'
+import { deliverStoreSession, isStoreSession } from '@/lib/loja/delivery'
 import { fulfillCheckoutSession, markPaymentFailed } from '@/lib/payments'
 import { stripe } from '@/lib/stripe'
 
@@ -45,6 +46,11 @@ export async function POST(req: Request) {
       case 'checkout.session.completed':
       case 'checkout.session.async_payment_succeeded': {
         const session = event.data.object as Stripe.Checkout.Session
+        // Loja (project=lowticket): entrega própria dos PDFs.
+        if (isStoreSession(session)) {
+          await deliverStoreSession(session.id)
+          break
+        }
         // Ebook (project=ebook-ia): fluxo próprio; nunca passa pelas propostas.
         if (session.metadata?.project === EBOOK_PROJECT || session.payment_link) {
           const r = await handleEbookSession(session)

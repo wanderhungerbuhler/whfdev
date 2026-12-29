@@ -208,3 +208,9 @@ Página privada por cliente em `/cliente/[token]` (sem login, só português de 
 - **Produção precisa de `STRIPE_SECRET_KEY`** (chave restrita: Checkout Sessions write, Payment Intents read, Charges read, Refunds write). Hoje NÃO está configurada: só o Wander cria.
 
 - **Lotes de preço automáticos (20/11):** `https://www.whfdev.com/ebook/comprar` cria na hora uma Checkout Session do lote vigente (`src/lib/ebook-checkout.ts`, regra pura em `src/lib/ebook-lots.ts`). n = sessões `complete`+`paid`+`metadata.project=ebook-ia` sem reembolso (contadas na Stripe, cache 60 s): n<25 lote 1, n<75 lote 2, senão lote 3. Pode passar 1–2 vendas do limite (cache e compras simultâneas): aceito. Falha da Stripe na contagem → último lote conhecido ou lote 1; falha ao criar a sessão → 307 para o Payment Link de contingência (`EBOOK_FALLBACK_URL`, padrão lote 1), nunca erro na tela. Log `[ebook]`. `EBOOK_LOT_PRICES=p1,p2,p3` troca os preços (teste). Links de contingência sem limite: lote 1 `plink_1UdvDqIaeL9KflSkeEf0mR6k`, lote 2 `plink_1UdxAHIaeL9KflSkbpnQc7No`, lote 3 `plink_1UdxAKIaeL9KflSkvIww3i1n`.
+
+## Loja de produtos digitais (/loja, dez/2026)
+
+- Rotas: `/loja/[slug]/comprar` (cria a Checkout Session e responde 303), `/loja/[slug]/obrigado`, `/api/loja/download`. Código em `src/lib/loja/`; produtos e preços em `src/lib/loja/products.ts`.
+- PDFs só no Vercel Blob privado (`loja/<slug>/`), nunca no repositório. Entrega pelo webhook `/api/stripe/webhook`, só para `metadata.project=lowticket`.
+

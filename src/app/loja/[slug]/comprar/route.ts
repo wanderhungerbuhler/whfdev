@@ -1,0 +1,27 @@
+import { NextResponse } from 'next/server'
+
+import { createStoreSession, prefilledEmail, trackingParams } from '@/lib/loja/checkout'
+import { BODY_STYLE, button, shell } from '@/lib/loja/html'
+import { getProduct } from '@/lib/loja/products'
+
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
+
+const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+
+/** URL estável de compra: cria na hora uma Checkout Session e responde 303. */
+export async function GET(req: Request, { params }: { params: { slug: string } }) {
+  const product = getProduct(params.slug)
+  if (!product) return new NextResponse('Produto não encontrado.', { status: 404, headers })
+  try {
+    const q = new URL(req.url).searchParams
+    const session = await createStoreSession(product, trackingParams(q), prefilledEmail(q))
+    if (session.url) return NextResponse.redirect(session.url, { status: 303, headers })
+  } catch (err) {
+    console.error('[loja] criação da sessão falhou', product.slug, err)
+  }
+  return new NextResponse(
+    `<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pagamento indisponível</title></head><body style="${BODY_STYLE}">${shell('/whfdev.png', `<p>Não foi possível abrir o pagamento. Tente novamente dentro de momentos.</p>${button(product.salesUrl, 'Voltar')}`)}</body></html>`,
+    { status: 502, headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } },
+  )
+}
