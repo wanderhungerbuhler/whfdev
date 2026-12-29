@@ -46,7 +46,7 @@ export function createStoreSession(
   const metadata = { ...tracking, project: STORE_PROJECT, produto: product.slug }
   return stripe().checkout.sessions.create({
     mode: 'payment',
-    ...(product.currency === 'usd' ? { payment_method_types: ['card' as const] } : {}),
+    ...(product.currency === 'usd' ? { allowed_payment_method_types: ['card' as const] } : {}),
     // Sem payment_method_types: usa os métodos ligados na conta (cartão, MB WAY, Multibanco, carteiras).
     line_items: [
       {
