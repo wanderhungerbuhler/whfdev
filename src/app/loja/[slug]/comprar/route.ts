@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
-import { createStoreSession, prefilledEmail, trackingParams } from '@/lib/loja/checkout'
+import { createStoreSession, prefilledEmail, siteUrl, trackingParams } from '@/lib/loja/checkout'
+import { upsellOrigin } from '@/lib/loja/delivery'
 import { BODY_STYLE, button, shell } from '@/lib/loja/html'
 import { getProduct } from '@/lib/loja/products'
 
@@ -15,7 +16,11 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
   if (!product) return new NextResponse('Produto não encontrado.', { status: 404, headers })
   try {
     const q = new URL(req.url).searchParams
-    const session = await createStoreSession(product, trackingParams(q), prefilledEmail(q))
+    // ?compra=<token>: oferta na página de obrigado. Se falhar, segue como compra normal.
+    const from = await upsellOrigin(q.get('compra')).catch(() => null)
+    const session = from
+      ? await createStoreSession(product, from.tracking, from.email, `${siteUrl()}/loja/${from.product.slug}/obrigado`)
+      : await createStoreSession(product, trackingParams(q), prefilledEmail(q))
     if (session.url) return NextResponse.redirect(session.url, { status: 303, headers })
   } catch (err) {
     console.error('[loja] criação da sessão falhou', product.slug, err)

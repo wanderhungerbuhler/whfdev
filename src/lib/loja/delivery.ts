@@ -4,7 +4,7 @@ import type Stripe from 'stripe'
 
 import { FROM_EMAIL, REPLY_TO, resend } from '@/lib/email/resend'
 import { siteUrl } from '@/lib/loja/checkout'
-import { createStoreToken, DOWNLOAD_TTL_SECONDS, storeDownloadUrl } from '@/lib/loja/download'
+import { createStoreToken, DOWNLOAD_TTL_SECONDS, storeDownloadUrl, verifyStoreToken } from '@/lib/loja/download'
 import { storeDeliveryEmail } from '@/lib/loja/email'
 import { getProduct, type Product, STORE_PROJECT } from '@/lib/loja/products'
 import { stripe } from '@/lib/stripe'
@@ -48,6 +48,27 @@ export async function deliverStoreSession(sessionId: string): Promise<'sent' | '
     .catch((err) => console.error('[loja] não marcou entregue_em', session.id, err))
   console.log(`[loja] entregue produto=${product.slug} session=${session.id}`)
   return 'sent'
+}
+
+/**
+ * Compra paga que originou a oferta pós-compra: e-mail para preencher o novo
+ * checkout e origem (utm, fbclid) para a metadata. Null se não for válida.
+ */
+export async function upsellOrigin(token: string | null) {
+  const sessionId = verifyStoreToken(token)
+  if (!sessionId) return null
+  const session = await stripe().checkout.sessions.retrieve(sessionId)
+  const product = getProduct(session.metadata?.produto)
+  if (!isStoreSession(session) || !product?.offer || session.payment_status !== 'paid') return null
+  const tracking: Record<string, string> = {}
+  for (const [k, v] of Object.entries(session.metadata ?? {})) {
+    if (k === 'fbclid' || k.startsWith('utm_')) tracking[k] = v
+  }
+  return {
+    product,
+    email: session.customer_details?.email ?? undefined,
+    tracking: { ...tracking, upsell_de: session.id },
+  }
 }
 
 export type StoreAccess =

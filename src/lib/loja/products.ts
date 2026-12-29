@@ -16,6 +16,10 @@ export type Product = {
   button: string
   /** Nome do ficheiro (igual no Blob e no download) e o texto do botão. */
   files: { file: string; label: string }[]
+  /** Nome curto no topo do checkout, quando `name` é comprido. */
+  shortName?: string
+  /** Oferta mostrada na página de obrigado depois de pagar este produto. */
+  offer?: { slug: string; title: string; text: string; cta: string }
 }
 
 const list: Product[] = [
@@ -57,6 +61,29 @@ const list: Product[] = [
       },
       { file: 'Acesso-App-Plano-de-Abertura.pdf', label: 'Acesso à app Plano de Abertura' },
     ],
+    offer: {
+      slug: 'kit-modelos-limpeza',
+      title: 'Poupe tempo com os primeiros clientes',
+      text: 'Orçamento, termo de serviço e folheto para editar no Word, uma calculadora de preços em Excel e um guia com 24 mensagens prontas.',
+      cta: 'Quero o Kit Modelos',
+    },
+  },
+  {
+    slug: 'kit-modelos-limpeza',
+    name: 'Kit Modelos – Orçamento, contrato, folheto e mensagens para limpeza',
+    shortName: 'Kit Modelos para limpeza',
+    priceCents: 690,
+    salesUrl: 'https://www.riacasa.pt/ebook-empresa-limpeza/',
+    pixelId: '1873957946943984',
+    background: '#2C3D20',
+    button: '#4A612C',
+    files: [
+      { file: 'Guia-Kit-Modelos.pdf', label: 'Guia do Kit, com as mensagens (PDF)' },
+      { file: 'Calculadora-de-precos-e-registos.xlsx', label: 'Calculadora de preços (Excel)' },
+      { file: 'Orcamento-editavel.docx', label: 'Orçamento (Word)' },
+      { file: 'Termo-de-servico-editavel.docx', label: 'Termo de serviço (Word)' },
+      { file: 'Folheto-editavel.docx', label: 'Folheto (Word)' },
+    ],
   },
   {
     slug: 'fritas-de-cookie-pt',
@@ -79,5 +106,16 @@ export function getProduct(slug: string | null | undefined): Product | null {
 
 /** Imagem quadrada do produto (public/loja/), em URL pública porque é o Stripe que a lê. */
 export const productImage = (p: Product) => `https://www.whfdev.com/loja/${p.slug}.jpg`
+
+const CONTENT_TYPES: Record<string, string> = {
+  pdf: 'application/pdf',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+}
+
+export const contentType = (file: string) =>
+  CONTENT_TYPES[file.split('.').pop() ?? ''] ?? 'application/octet-stream'
+
+export const formatEur = (cents: number) => `${(cents / 100).toFixed(2).replace('.', ',')} €`
 
 export const blobPath = (p: Product, file: string) => `loja/${p.slug}/${file}`
