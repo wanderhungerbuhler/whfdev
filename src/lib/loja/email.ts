@@ -3,13 +3,17 @@ import 'server-only'
 import { siteUrl } from '@/lib/loja/checkout'
 import { BODY_STYLE, button, escapeHtml, shell } from '@/lib/loja/html'
 
-export function storeDeliveryEmail(opts: {
+type DeliveryEmail = {
   productName: string
   files: { label: string; url: string }[]
   pageUrl: string
   guarantee: boolean
   lang?: 'es'
-}) {
+}
+
+type Message = { subject: string; html: string; text: string }
+
+export function storeDeliveryEmail(opts: DeliveryEmail): Message {
   if (opts.lang === 'es') return storeDeliveryEmailEs(opts)
   const help = opts.guarantee
     ? 'Garantia de 15 dias: responda a este e-mail e devolvemos o valor. Se tiver alguma dúvida, responda também.'
@@ -34,7 +38,7 @@ export function storeDeliveryEmail(opts: {
   return { subject, html, text }
 }
 
-function storeDeliveryEmailEs(opts: Parameters<typeof storeDeliveryEmail>[0]) {
+function storeDeliveryEmailEs(opts: DeliveryEmail): Message {
   const help = opts.guarantee
     ? 'Garantía de 15 días: responde a este email y te devolvemos el dinero. Si tienes alguna duda, responde también.'
     : 'Si tienes alguna duda, responde a este email.'
