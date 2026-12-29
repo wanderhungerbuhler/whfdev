@@ -1,10 +1,15 @@
 import 'server-only'
 
-import { type Product, productImage, STORE_PROJECT } from '@/lib/loja/products'
+import { hasGuarantee, type Product, productImage, STORE_PROJECT } from '@/lib/loja/products'
 import { stripe } from '@/lib/stripe'
 
-const submitNotice = (p: Product) =>
-  `Ao pagar, pede o acesso imediato ${p.files.every((f) => f.file.endsWith('.pdf')) ? 'ao PDF' : 'aos ficheiros'} e renuncia aos 14 dias de livre resolução. IVA incluído.`
+const submitNotice = (p: Product) => {
+  const what = p.files.every((f) => f.file.endsWith('.pdf')) ? 'ao PDF' : 'aos ficheiros'
+  const waiver = `Ao pagar, pede o acesso imediato ${what} e renuncia aos 14 dias de livre resolução. IVA incluído.`
+  return hasGuarantee(p)
+    ? `Garantia de 15 dias: responda ao e-mail da compra e devolvemos o valor. ${waiver}`
+    : waiver
+}
 
 export function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.whfdev.com').replace(/\/$/, '')

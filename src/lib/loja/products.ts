@@ -118,4 +118,8 @@ export const contentType = (file: string) =>
 
 export const formatEur = (cents: number) => `${(cents / 100).toFixed(2).replace('.', ',')} €`
 
+/** Garantia comercial de 15 dias (decisão de 29/12/2026): os 4 produtos com página de venda. */
+export const hasGuarantee = (p: Product) =>
+  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'fritas-de-cookie-pt'].includes(p.slug)
+
 export const blobPath = (p: Product, file: string) => `loja/${p.slug}/${file}`
