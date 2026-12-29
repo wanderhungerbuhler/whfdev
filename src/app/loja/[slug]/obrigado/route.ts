@@ -30,6 +30,10 @@ const TEXTS = {
     ready: 'está pronto. Também enviamos os links para o seu e-mail.',
     download: 'Descarregar',
     keep: 'Guarde os ficheiros no seu telemóvel ou computador.',
+    consent: 'Podemos usar cookies de medição e publicidade (Meta e Google) para saber que anúncios funcionam?',
+    policy: 'Política de Cookies',
+    refuse: 'Recusar',
+    accept: 'Aceitar',
   },
   es: {
     lang: 'es-ES',
@@ -43,13 +47,17 @@ const TEXTS = {
     ready: 'También te hemos enviado los enlaces por email.',
     download: 'Descargar',
     keep: 'Guarda los archivos en tu móvil u ordenador.',
+    consent: '¿Podemos usar cookies de medición y publicidad (Meta y Google) para saber qué anuncios funcionan?',
+    policy: 'Política de cookies',
+    refuse: 'Rechazar',
+    accept: 'Aceptar',
   },
 }
 
 const page = (t: (typeof TEXTS)['pt'], body: string, script = '') =>
   `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${t.title}</title></head><body style="${BODY_STYLE}">${shell('/whfdev.png', body)}${script}</body></html>`
 
-const BANNER = `<div id="consent" hidden style="max-width:560px;margin:16px auto 0;background:#fff;border:1px solid #e4e4ea;border-radius:12px;padding:16px 20px;font-size:13px;line-height:20px">Podemos usar cookies de medição e publicidade (Meta e Google) para saber que anúncios funcionam? <a href="/pt-PT/legal/cookies" style="color:#1f1f24">Política de Cookies</a><p style="margin:12px 0 0"><button id="no" style="padding:8px 18px;border-radius:999px;border:1px solid #ccc;background:#fff;margin-right:8px">Recusar</button><button id="yes" style="padding:8px 18px;border-radius:999px;border:0;background:#1f1f24;color:#fff">Aceitar</button></p></div>`
+const banner = (t: (typeof TEXTS)['pt']) => `<div id="consent" hidden style="max-width:560px;margin:16px auto 0;background:#fff;border:1px solid #e4e4ea;border-radius:12px;padding:16px 20px;font-size:13px;line-height:20px">${t.consent} <a href="/pt-PT/legal/cookies" style="color:#1f1f24">${t.policy}</a><p style="margin:12px 0 0"><button id="no" style="padding:8px 18px;border-radius:999px;border:1px solid #ccc;background:#fff;margin-right:8px">${t.refuse}</button><button id="yes" style="padding:8px 18px;border-radius:999px;border:0;background:#1f1f24;color:#fff">${t.accept}</button></p></div>`
 
 /** Oferta pós-compra: abre um novo checkout já com o e-mail desta compra. */
 function offerBlock(product: Product, token: string): string {
@@ -121,7 +129,7 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
   const track = q.get('origem') !== 'email' || access.multibanco
   // Sem pixel: só tira o session_id do endereço, sem pedir cookies.
   const script = product.pixelId
-    ? BANNER + pixelScript({ pixelId: product.pixelId, sessionId, value: access.amountCents / 100, track })
+    ? banner(t) + pixelScript({ pixelId: product.pixelId, sessionId, value: access.amountCents / 100, track })
     : `<script>history.replaceState(null,'',location.pathname)</script>`
   const res = new NextResponse(page(t, body, script), { status: 200, headers: baseHeaders })
   if (fromQuery) {

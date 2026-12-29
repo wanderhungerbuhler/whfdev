@@ -214,5 +214,5 @@ Página privada por cliente em `/cliente/[token]` (sem login, só português de 
 - Rotas: `/loja/[slug]/comprar` (cria a Checkout Session e responde 303), `/loja/[slug]/obrigado`, `/api/loja/download`. Código em `src/lib/loja/`; produtos e preços em `src/lib/loja/products.ts`.
 - PDFs só no Vercel Blob privado (`loja/<slug>/`), nunca no repositório. Entrega pelo webhook `/api/stripe/webhook`, só para `metadata.project=lowticket`.
 - Oferta pós-compra: produto com `offer` mostra outro produto na página de obrigado; o botão vai para `/loja/<slug>/comprar?compra=<token>` (e-mail e utm da compra original, metadata `upsell_de`). Hoje: `limpeza-portugal` oferece `kit-modelos-limpeza`. O Kit entrega 5 ficheiros (PDF, XLSX, DOCX).
-- Espanha: `lang: 'es'` no produto põe checkout, obrigado, e-mail e erros em espanhol (`limpeza-espanha`, sem pixel por agora).
+- Espanha: `lang: 'es'` no produto põe checkout, obrigado, e-mail e erros em espanhol (`limpeza-espanha`, pixel 1873957946943984).
 

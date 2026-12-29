@@ -92,6 +92,7 @@ const list: Product[] = [
     slug: 'limpeza-espanha',
     name: 'Cómo abrir una empresa de limpieza en España',
     lang: 'es',
+    pixelId: '1873957946943984',
     priceCents: 1490,
     salesUrl: 'https://www.riacasa.pt/ebook-empresa-limpeza/es/',
     background: '#2C3D20',
