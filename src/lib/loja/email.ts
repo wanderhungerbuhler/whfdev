@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { siteUrl } from '@/lib/loja/checkout'
-import { BODY_STYLE, button, escapeHtml, shell } from '@/lib/loja/html'
+import { appBlock, BODY_STYLE, button, escapeHtml, shell } from '@/lib/loja/html'
 import type { Lang } from '@/lib/loja/products'
 
 type DeliveryEmail = {
@@ -10,6 +10,8 @@ type DeliveryEmail = {
   pageUrl: string
   guarantee: boolean
   lang?: Lang
+  /** Aplicação incluída (só nos produtos em português de Portugal). */
+  app?: { url: string; code: string } | null
 }
 
 type Message = { subject: string; html: string; text: string }
@@ -28,6 +30,7 @@ export function storeDeliveryEmail(opts: DeliveryEmail): Message {
     '',
     ...opts.files.map((f) => `${f.label}: ${f.url}`),
     '',
+    ...(opts.app ? [`Aplicação: ${opts.app.url}`, `Código de acesso: ${opts.app.code}`, ''] : []),
     'Os links são válidos por, pelo menos, 30 dias. Guarde os ficheiros no seu telemóvel ou computador.',
     `Se precisar de novos links: ${opts.pageUrl}`,
     '',
@@ -35,7 +38,7 @@ export function storeDeliveryEmail(opts: DeliveryEmail): Message {
   ].join('\n')
   const body = `<p>Olá,</p><p>Obrigado pela sua compra! Aqui está o seu <strong>${escapeHtml(opts.productName)}</strong>.</p>${opts.files
     .map((f) => button(f.url, `Descarregar: ${f.label}`))
-    .join('')}<p style="font-size:13px;color:#5f5f6b">Os links são válidos por, pelo menos, 30 dias. Guarde os ficheiros no seu telemóvel ou computador. Se precisar de novos links, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abra esta página</a>.</p><p>${help}</p>`
+    .join('')}${opts.app ? appBlock(opts.app) : ''}<p style="font-size:13px;color:#5f5f6b">Os links são válidos por, pelo menos, 30 dias. Guarde os ficheiros no seu telemóvel ou computador. Se precisar de novos links, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abra esta página</a>.</p><p>${help}</p>`
   const html = `<!doctype html><html lang="pt-PT"><body style="${BODY_STYLE}">${shell(`${siteUrl()}/whfdev.png`, body)}</body></html>`
   return { subject, html, text }
 }

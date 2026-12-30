@@ -6,7 +6,7 @@ import { FROM_EMAIL, REPLY_TO, resend } from '@/lib/email/resend'
 import { siteUrl } from '@/lib/loja/checkout'
 import { createStoreToken, DOWNLOAD_TTL_SECONDS, storeDownloadUrl, verifyStoreToken } from '@/lib/loja/download'
 import { storeDeliveryEmail } from '@/lib/loja/email'
-import { deliveryFiles, getProduct, hasGuarantee, type Product, STORE_PROJECT } from '@/lib/loja/products'
+import { appAccess, deliveryFiles, getProduct, hasGuarantee, type Product, STORE_PROJECT } from '@/lib/loja/products'
 import { stripe } from '@/lib/stripe'
 
 /** Multibanco: a referência pode ser paga até 7 dias depois de a sessão ser criada. */
@@ -42,6 +42,7 @@ export async function deliverStoreSession(sessionId: string): Promise<'sent' | '
   const token = createStoreToken(session.id, session.created + EMAIL_GRACE_SECONDS + DOWNLOAD_TTL_SECONDS)
   const { subject, html, text } = storeDeliveryEmail({
     productName: product.name,
+    app: appAccess(product),
     guarantee: hasGuarantee(product),
     lang: product.lang,
     files: files.map((f, i) => ({ label: f.label, url: storeDownloadUrl(token, i, product.lang) })),

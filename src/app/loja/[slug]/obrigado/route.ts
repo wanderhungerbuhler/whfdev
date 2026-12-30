@@ -2,8 +2,8 @@ import { type NextRequest, NextResponse } from 'next/server'
 
 import { storeAccess } from '@/lib/loja/delivery'
 import { createStoreToken, storeDownloadUrl } from '@/lib/loja/download'
-import { BODY_STYLE, button, escapeHtml, shell } from '@/lib/loja/html'
-import { formatEur, getProduct, type Product } from '@/lib/loja/products'
+import { appBlock, BODY_STYLE, button, escapeHtml, shell } from '@/lib/loja/html'
+import { appAccess, formatEur, getProduct, type Product } from '@/lib/loja/products'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -137,11 +137,17 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
 
   const { product } = access
   const token = createStoreToken(sessionId)
+  let app: ReturnType<typeof appAccess> = null
+  try {
+    app = appAccess(product)
+  } catch (err) {
+    console.error('[loja] obrigado', err)
+  }
   const name = `<strong>${escapeHtml(product.name)}</strong>`
   const intro = product.lang === 'es' ? `${t.your}: ${name}. ${t.ready}` : `${t.your} ${name} ${t.ready}`
   const body = `<h1 style="font-size:20px">${t.thanks}</h1><p>${intro}</p>${access.files
     .map((f, i) => button(storeDownloadUrl(token, i, product.lang), `${t.download}: ${f.label}`))
-    .join('')}<p style="font-size:13px;color:#5f5f6b">${t.keep}</p>${access.bumped ? '' : offerBlock(product, token)}`
+    .join('')}${app ? appBlock(app) : ''}<p style="font-size:13px;color:#5f5f6b">${t.keep}</p>${access.bumped ? '' : offerBlock(product, token)}`
   // Vindo do e-mail só conta para quem pagou por Multibanco (nunca viu a página já paga).
   const track = q.get('origem') !== 'email' || access.multibanco
   // Sem pixel: só tira o session_id do endereço, sem pedir cookies.

@@ -33,6 +33,8 @@ export type Product = {
    * aceita um Price já criado: metadata project=lowticket e produto=<slug do extra>).
    */
   bump?: { slug: string; priceId: string }
+  /** Aplicação web incluída: o código vem da variável de ambiente `codeEnv` (nunca no repositório). */
+  app?: { url: string; codeEnv: string }
   /** Só se vende como extra: não tem link de compra próprio. */
   bumpOnly?: boolean
 }
@@ -148,6 +150,34 @@ const list: Product[] = [
     ],
   },
   {
+    slug: 'tiktok-shop',
+    name: 'TikTok Shop do zero à loja aberta',
+    priceCents: 4990,
+    salesUrl: 'https://tiktokshop.whfdev.com/',
+    pixelId: '1600027085488857',
+    background: '#0E1017',
+    button: '#FF3B6B',
+    app: { url: 'https://app-tiktokshop.whfdev.com', codeEnv: 'LOJA_TIKTOK_APP_CODE' },
+    files: [{ file: 'TikTok-Shop-do-zero-a-loja-aberta.pdf', label: 'Guia: TikTok Shop do zero à loja aberta' }],
+    bump: { slug: 'kit-guioes-tiktok', priceId: 'price_1UsLs8IaeL9KflSkG6U3JnzZ' },
+    offer: {
+      slug: 'kit-guioes-tiktok',
+      title: 'Grave os primeiros vídeos com um guião',
+      text: 'Kit de guiões UGC em PDF, para gravar vídeos para o TikTok Shop sem ficar a olhar para a câmara sem saber o que dizer.',
+      cta: 'Quero o Kit de guiões UGC',
+    },
+  },
+  {
+    slug: 'kit-guioes-tiktok',
+    name: 'Kit de guiões UGC',
+    priceCents: 990,
+    salesUrl: 'https://tiktokshop.whfdev.com/',
+    pixelId: '1600027085488857',
+    background: '#0E1017',
+    button: '#FF3B6B',
+    files: [{ file: 'TikTok-Shop-kit-guioes-UGC.pdf', label: 'Kit de guiões UGC' }],
+  },
+  {
     slug: 'mesa-de-festa-sem-acucar',
     name: 'Mesa de Festa Sem Açúcar',
     bumpOnly: true,
@@ -189,12 +219,20 @@ export const formatEur = (cents: number) => `${(cents / 100).toFixed(2).replace(
 
 /** Garantia comercial de 15 dias (decisão de 29/12/2026): os produtos com página de venda. */
 export const hasGuarantee = (p: Product) =>
-  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'limpeza-espanha', 'limpeza-eua', 'fritas-de-cookie-pt'].includes(p.slug)
+  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'limpeza-espanha', 'limpeza-eua', 'fritas-de-cookie-pt', 'tiktok-shop', 'kit-guioes-tiktok'].includes(p.slug)
 
 /** Ficheiros a entregar, pela ordem dos links: os do produto e depois os do extra comprado. */
 export function deliveryFiles(p: Product, withBump: boolean) {
   const extra = withBump ? getProduct(p.bump?.slug) : null
   return [p, ...(extra ? [extra] : [])].flatMap((owner) => owner.files.map((f) => ({ ...f, owner })))
+}
+
+/** Endereço e código da aplicação incluída. Lança se o código faltar: antes falhar e repetir do que entregar sem ele. */
+export function appAccess(p: Product) {
+  if (!p.app) return null
+  const code = process.env[p.app.codeEnv]?.trim()
+  if (!code) throw new Error(`${p.app.codeEnv} is not configured`)
+  return { url: p.app.url, code }
 }
 
 export const blobPath = (p: Product, file: string) => `loja/${p.slug}/${file}`

@@ -6,6 +6,10 @@ export const escapeHtml = (s: string) =>
 export const button = (href: string, label: string) =>
   `<p style="margin:12px 0;text-align:center"><a href="${escapeHtml(href)}" style="display:inline-block;background:#FF4D6D;color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:999px">${escapeHtml(label)}</a></p>`
 
+/** Endereço e código da aplicação incluída (página de obrigado e e-mail). */
+export const appBlock = (app: { url: string; code: string }) =>
+  `<div style="margin:20px 0;padding:16px;border:1px solid #e4e4ea;border-radius:12px;text-align:center"><p style="margin:0">A sua aplicação</p>${button(app.url, 'Abrir a aplicação')}<p style="margin:0;font-size:13px;word-break:break-all">${escapeHtml(app.url)}</p><p style="margin:12px 0 0">Código de acesso: <strong style="font-family:ui-monospace,Menlo,monospace;font-size:18px">${escapeHtml(app.code)}</strong></p></div>`
+
 /** Moldura clara com a logo, usada na página de obrigado e no e-mail. */
 export function shell(logoUrl: string, body: string): string {
   return `<div style="max-width:560px;margin:0 auto;background:#fff;border:1px solid #e4e4ea;border-radius:12px;padding:28px;line-height:24px;font-size:15px"><p style="margin:0 0 20px"><img src="${logoUrl}" alt="" width="40" height="40" style="vertical-align:middle;margin-right:10px"><span style="font-family:ui-monospace,Menlo,monospace;font-weight:300;font-size:12px;letter-spacing:2px">TECH CONSULTING</span></p>${body}</div>`

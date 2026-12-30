@@ -216,5 +216,6 @@ Página privada por cliente em `/cliente/[token]` (sem login, só português de 
 - Oferta pós-compra: produto com `offer` mostra outro produto na página de obrigado; o botão vai para `/loja/<slug>/comprar?compra=<token>` (e-mail e utm da compra original, metadata `upsell_de`). Hoje: `limpeza-portugal` oferece `kit-modelos-limpeza`. O Kit entrega 5 ficheiros (PDF, XLSX, DOCX).
 - Order bump: `bump: { slug, priceId }` mostra o extra com "Adicionar" no checkout (limpeza-portugal, doces-da-avo, fichas-de-tosquia). Os ficheiros do extra só seguem se foi pago. Extras `bumpOnly` não têm link de compra; o preço muda-se criando outro Price no Stripe.
 - EUA: `currency: 'usd'` no produto cobra em dólares, só cartão, sem a frase do IVA; `lang: 'br'` põe os textos em português do Brasil (`limpeza-eua`, US$ 9,90, só o ebook).
+- TikTok Shop: `tiktok-shop` (€49,90, extra/oferta `kit-guioes-tiktok` €9,90, pixel 1600027085488857). `app` no produto entrega o endereço e o código da aplicação no e-mail e na página de obrigado; o código vem de `LOJA_TIKTOK_APP_CODE` (Vercel), nunca do repositório.
 - Espanha: `lang: 'es'` no produto põe checkout, obrigado, e-mail e erros em espanhol (`limpeza-espanha`, pixel 1873957946943984).
 
