@@ -6,6 +6,7 @@ import { FROM_EMAIL, REPLY_TO, resend } from '@/lib/email/resend'
 import { siteUrl } from '@/lib/loja/checkout'
 import { createStoreToken, DOWNLOAD_TTL_SECONDS, storeDownloadUrl, verifyStoreToken } from '@/lib/loja/download'
 import { storeDeliveryEmail } from '@/lib/loja/email'
+import { sendPurchaseEvent } from '@/lib/loja/meta-capi'
 import { appAccess, deliveryFiles, getProduct, hasGuarantee, type Product, STORE_PROJECT } from '@/lib/loja/products'
 import { stripe } from '@/lib/stripe'
 
@@ -56,6 +57,7 @@ export async function deliverStoreSession(sessionId: string): Promise<'sent' | '
     console.error('[loja] e-mail de entrega falhou', r.error)
     throw new Error('loja delivery email failed')
   }
+  await sendPurchaseEvent(session, product)
   await stripe()
     .checkout.sessions.update(session.id, { metadata: { entregue_em: new Date().toISOString() } })
     .catch((err) => console.error('[loja] não marcou entregue_em', session.id, err))

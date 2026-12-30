@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server'
 import { createStoreSession, prefilledEmail, siteUrl, trackingParams } from '@/lib/loja/checkout'
 import { upsellOrigin } from '@/lib/loja/delivery'
 import { BODY_STYLE, button, shell } from '@/lib/loja/html'
+import { metaIdentifiers } from '@/lib/loja/meta-capi'
 import { getProduct } from '@/lib/loja/products'
 
 export const runtime = 'nodejs'
@@ -18,9 +19,11 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
     const q = new URL(req.url).searchParams
     // ?compra=<token>: oferta na página de obrigado. Se falhar, segue como compra normal.
     const from = await upsellOrigin(q.get('compra')).catch(() => null)
+    // _fbp, _fbc, IP e navegador: a compra vai também pela API de Conversões da Meta.
+    const meta = metaIdentifiers(req, q.get('fbclid') ?? (from?.tracking as Record<string, string> | undefined)?.fbclid)
     const session = from
-      ? await createStoreSession(product, from.tracking, from.email, `${siteUrl()}/loja/${from.product.slug}/obrigado`)
-      : await createStoreSession(product, trackingParams(q), prefilledEmail(q))
+      ? await createStoreSession(product, { ...from.tracking, ...meta }, from.email, `${siteUrl()}/loja/${from.product.slug}/obrigado`)
+      : await createStoreSession(product, { ...trackingParams(q), ...meta }, prefilledEmail(q))
     if (session.url) return NextResponse.redirect(session.url, { status: 303, headers })
   } catch (err) {
     console.error('[loja] criação da sessão falhou', product.slug, err)
