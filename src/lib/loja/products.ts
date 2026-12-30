@@ -35,6 +35,8 @@ export type Product = {
   bump?: { slug: string; priceId: string }
   /** Aplicação web incluída: o código vem da variável de ambiente `codeEnv` (nunca no repositório). */
   app?: { url: string; codeEnv: string }
+  /** Subir quando a imagem mudar com o mesmo nome: o Stripe guarda a antiga em cache. */
+  imageVersion?: number
   /** Só se vende como extra: não tem link de compra próprio. */
   bumpOnly?: boolean
 }
@@ -152,6 +154,7 @@ const list: Product[] = [
   {
     slug: 'tiktok-shop',
     name: 'TikTok Shop do zero à loja aberta',
+    imageVersion: 2,
     priceCents: 4990,
     salesUrl: 'https://tiktokshop.whfdev.com/',
     pixelId: '1600027085488857',
@@ -204,7 +207,8 @@ export function getProduct(slug: string | null | undefined): Product | null {
 }
 
 /** Imagem quadrada do produto (public/loja/), em URL pública porque é o Stripe que a lê. */
-export const productImage = (p: Product) => `https://www.whfdev.com/loja/${p.slug}.jpg`
+export const productImage = (p: Product) => 
+  `https://www.whfdev.com/loja/${p.slug}.jpg${p.imageVersion ? `?v=${p.imageVersion}` : ''}`
 
 const CONTENT_TYPES: Record<string, string> = {
   pdf: 'application/pdf',
