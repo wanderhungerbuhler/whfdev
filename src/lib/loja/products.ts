@@ -181,6 +181,36 @@ const list: Product[] = [
     files: [{ file: 'TikTok-Shop-kit-guioes-UGC.pdf', label: 'Kit de guiões UGC' }],
   },
   {
+    slug: 'tiktok-shop-es',
+    name: 'TikTok Shop de cero a tienda abierta',
+    lang: 'es',
+    priceCents: 4990,
+    salesUrl: 'https://guia-tienda-es.whfdev.com/',
+    pixelId: '1600027085488857',
+    background: '#0E1017',
+    button: '#FF3B6B',
+    app: { url: 'https://app-tiktokshop-es.whfdev.com', codeEnv: 'LOJA_TIKTOK_ES_APP_CODE' },
+    files: [{ file: 'TikTok-Shop-de-cero-a-tienda-abierta.pdf', label: 'Guía: TikTok Shop de cero a tienda abierta' }],
+    bump: { slug: 'kit-guiones-tiktok-es', priceId: 'price_1UsV3hIaeL9KflSkahol9h1V' },
+    offer: {
+      slug: 'kit-guiones-tiktok-es',
+      title: 'Graba tus primeros vídeos con un guion',
+      text: 'Kit de guiones UGC en PDF para grabar vídeos para TikTok Shop sin quedarte mirando a la cámara sin saber qué decir.',
+      cta: 'Quiero el Kit de guiones UGC',
+    },
+  },
+  {
+    slug: 'kit-guiones-tiktok-es',
+    name: 'Kit de guiones UGC',
+    lang: 'es',
+    priceCents: 990,
+    salesUrl: 'https://guia-tienda-es.whfdev.com/',
+    pixelId: '1600027085488857',
+    background: '#0E1017',
+    button: '#FF3B6B',
+    files: [{ file: 'TikTok-Shop-kit-guiones-UGC-ES.pdf', label: 'Kit de guiones UGC' }],
+  },
+  {
     slug: 'mesa-de-festa-sem-acucar',
     name: 'Mesa de Festa Sem Açúcar',
     bumpOnly: true,
@@ -223,7 +253,7 @@ export const formatEur = (cents: number) => `${(cents / 100).toFixed(2).replace(
 
 /** Garantia comercial de 15 dias (decisão de 29/12/2026): os produtos com página de venda. */
 export const hasGuarantee = (p: Product) =>
-  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'limpeza-espanha', 'limpeza-eua', 'fritas-de-cookie-pt', 'tiktok-shop', 'kit-guioes-tiktok'].includes(p.slug)
+  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'limpeza-espanha', 'limpeza-eua', 'fritas-de-cookie-pt', 'tiktok-shop', 'kit-guioes-tiktok', 'tiktok-shop-es', 'kit-guiones-tiktok-es'].includes(p.slug)
 
 /** Ficheiros a entregar, pela ordem dos links: os do produto e depois os do extra comprado. */
 export function deliveryFiles(p: Product, withBump: boolean) {

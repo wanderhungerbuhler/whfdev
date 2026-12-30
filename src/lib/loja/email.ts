@@ -55,6 +55,7 @@ function storeDeliveryEmailEs(opts: DeliveryEmail): Message {
     '',
     ...opts.files.map((f) => `${f.label}: ${f.url}`),
     '',
+    ...(opts.app ? [`Aplicación: ${opts.app.url}`, `Código de acceso: ${opts.app.code}`, ''] : []),
     'Los enlaces son válidos durante al menos 30 días. Guarda los archivos en tu móvil u ordenador.',
     `Si necesitas enlaces nuevos: ${opts.pageUrl}`,
     '',
@@ -62,7 +63,7 @@ function storeDeliveryEmailEs(opts: DeliveryEmail): Message {
   ].join('\n')
   const body = `<p>Hola:</p><p>¡Gracias por tu compra! Aquí tienes <strong>${escapeHtml(opts.productName)}</strong>.</p>${opts.files
     .map((f) => button(f.url, `Descargar: ${f.label}`))
-    .join('')}<p style="font-size:13px;color:#5f5f6b">Los enlaces son válidos durante al menos 30 días. Guarda los archivos en tu móvil u ordenador. Si necesitas enlaces nuevos, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abre esta página</a>.</p><p>${help}</p>`
+    .join('')}${opts.app ? appBlock(opts.app, 'es') : ''}<p style="font-size:13px;color:#5f5f6b">Los enlaces son válidos durante al menos 30 días. Guarda los archivos en tu móvil u ordenador. Si necesitas enlaces nuevos, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abre esta página</a>.</p><p>${help}</p>`
   const html = `<!doctype html><html lang="es-ES"><body style="${BODY_STYLE}">${shell(`${siteUrl()}/whfdev.png`, body)}</body></html>`
   return { subject, html, text }
 }

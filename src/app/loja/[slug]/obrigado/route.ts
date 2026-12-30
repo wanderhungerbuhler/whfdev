@@ -81,8 +81,9 @@ function offerBlock(product: Product, token: string): string {
   const offer = product.offer
   const extra = getProduct(offer?.slug)
   if (!offer || !extra) return ''
+  const es = product.lang === 'es'
   const href = `/loja/${extra.slug}/comprar?compra=${encodeURIComponent(token)}`
-  return `<div style="margin-top:28px;padding-top:24px;border-top:1px solid #e4e4ea;text-align:center"><h2 style="font-size:18px;margin:0 0 12px">${escapeHtml(offer.title)}</h2><img src="/loja/${extra.slug}.jpg" alt="${escapeHtml(extra.name)}" width="280" height="280" style="max-width:100%;height:auto;border-radius:12px"><p>${escapeHtml(offer.text)}</p><p style="font-weight:700">${formatEur(extra.priceCents)} · IVA incluído</p>${button(href, offer.cta)}<p style="font-size:13px;color:#5f5f6b">É uma compra à parte e opcional.</p></div>`
+  return `<div style="margin-top:28px;padding-top:24px;border-top:1px solid #e4e4ea;text-align:center"><h2 style="font-size:18px;margin:0 0 12px">${escapeHtml(offer.title)}</h2><img src="/loja/${extra.slug}.jpg" alt="${escapeHtml(extra.name)}" width="280" height="280" style="max-width:100%;height:auto;border-radius:12px"><p>${escapeHtml(offer.text)}</p><p style="font-weight:700">${formatEur(extra.priceCents)} · ${es ? 'IVA incluido' : 'IVA incluído'}</p>${button(href, offer.cta)}<p style="font-size:13px;color:#5f5f6b">${es ? 'Es una compra aparte y opcional.' : 'É uma compra à parte e opcional.'}</p></div>`
 }
 
 /**
@@ -147,7 +148,7 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
   const intro = product.lang === 'es' ? `${t.your}: ${name}. ${t.ready}` : `${t.your} ${name} ${t.ready}`
   const body = `<h1 style="font-size:20px">${t.thanks}</h1><p>${intro}</p>${access.files
     .map((f, i) => button(storeDownloadUrl(token, i, product.lang), `${t.download}: ${f.label}`))
-    .join('')}${app ? appBlock(app) : ''}<p style="font-size:13px;color:#5f5f6b">${t.keep}</p>${access.bumped ? '' : offerBlock(product, token)}`
+    .join('')}${app ? appBlock(app, product.lang) : ''}<p style="font-size:13px;color:#5f5f6b">${t.keep}</p>${access.bumped ? '' : offerBlock(product, token)}`
   // Vindo do e-mail só conta para quem pagou por Multibanco (nunca viu a página já paga).
   const track = q.get('origem') !== 'email' || access.multibanco
   // Sem pixel: só tira o session_id do endereço, sem pedir cookies.
