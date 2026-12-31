@@ -2,7 +2,7 @@ import 'server-only'
 
 import { siteUrl } from '@/lib/loja/checkout'
 import { appBlock, BODY_STYLE, button, escapeHtml, shell } from '@/lib/loja/html'
-import type { Lang } from '@/lib/loja/products'
+import type { Brand, Lang } from '@/lib/loja/products'
 
 type DeliveryEmail = {
   productName: string
@@ -10,6 +10,7 @@ type DeliveryEmail = {
   pageUrl: string
   guarantee: boolean
   lang?: Lang
+  brand?: Brand
   /** Aplicação incluída (endereço e código de acesso). */
   app?: { url: string; code: string } | null
 }
@@ -87,8 +88,8 @@ function storeDeliveryEmailBr(opts: DeliveryEmail): Message {
     help,
   ].join('\n')
   const body = `<p>Olá,</p><p>Obrigado pela compra! Aqui está o seu <strong>${escapeHtml(opts.productName)}</strong>.</p>${opts.files
-    .map((f) => button(f.url, `Baixar: ${f.label}`))
+    .map((f) => button(f.url, `Baixar: ${f.label}`, opts.brand))
     .join('')}${opts.app ? appBlock(opts.app, 'br') : ''}<p style="font-size:13px;color:#5f5f6b">Os links valem por pelo menos 30 dias. Salve o arquivo no celular ou no computador. Se precisar de novos links, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abra esta página</a>.</p><p>${help}</p>`
-  const html = `<!doctype html><html lang="pt-BR"><body style="${BODY_STYLE}">${shell(`${siteUrl()}/whfdev.png`, body)}</body></html>`
+  const html = `<!doctype html><html lang="pt-BR"><body style="${BODY_STYLE}">${shell(`${siteUrl()}/whfdev.png`, body, opts.brand)}</body></html>`
   return { subject, html, text }
 }

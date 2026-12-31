@@ -71,8 +71,8 @@ const TEXTS = {
   },
 }
 
-const page = (t: (typeof TEXTS)['pt'], body: string, script = '') =>
-  `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${t.title}</title></head><body style="${BODY_STYLE}">${shell('/whfdev.png', body)}${script}</body></html>`
+const page = (t: (typeof TEXTS)['pt'], body: string, script = '', brand?: Product['brand']) =>
+  `<!doctype html><html lang="${t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${t.title}</title></head><body style="${BODY_STYLE}">${shell('/whfdev.png', body, brand)}${script}</body></html>`
 
 const banner = (t: (typeof TEXTS)['pt']) => `<div id="consent" hidden style="max-width:560px;margin:16px auto 0;background:#fff;border:1px solid #e4e4ea;border-radius:12px;padding:16px 20px;font-size:13px;line-height:20px">${t.consent} <a href="/pt-PT/legal/cookies" style="color:#1f1f24">${t.policy}</a><p style="margin:12px 0 0"><button id="no" style="padding:8px 18px;border-radius:999px;border:1px solid #ccc;background:#fff;margin-right:8px">${t.refuse}</button><button id="yes" style="padding:8px 18px;border-radius:999px;border:0;background:#1f1f24;color:#fff">${t.accept}</button></p></div>`
 
@@ -147,7 +147,7 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
   const name = `<strong>${escapeHtml(product.name)}</strong>`
   const intro = product.lang === 'es' ? `${t.your}: ${name}. ${t.ready}` : `${t.your} ${name} ${t.ready}`
   const body = `<h1 style="font-size:20px">${t.thanks}</h1><p>${intro}</p>${access.files
-    .map((f, i) => button(storeDownloadUrl(token, i, product.lang), `${t.download}: ${f.label}`))
+    .map((f, i) => button(storeDownloadUrl(token, i, product.lang), `${t.download}: ${f.label}`, product.brand))
     .join('')}${app ? appBlock(app, product.lang) : ''}<p style="font-size:13px;color:#5f5f6b">${t.keep}</p>${access.bumped ? '' : offerBlock(product, token)}`
   // Vindo do e-mail só conta para quem pagou por Multibanco (nunca viu a página já paga).
   const track = q.get('origem') !== 'email' || access.multibanco
@@ -155,7 +155,7 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
   const script = product.pixelId
     ? banner(t) + pixelScript({ pixelId: product.pixelId, sessionId, value: access.amountCents / 100, currency: product.currency === 'usd' ? 'USD' : product.currency === 'brl' ? 'BRL' : 'EUR', track })
     : `<script>history.replaceState(null,'',location.pathname)</script>`
-  const res = new NextResponse(page(t, body, script), { status: 200, headers: baseHeaders })
+  const res = new NextResponse(page(t, body, script, product.brand), { status: 200, headers: baseHeaders })
   if (fromQuery) {
     res.cookies.set(COOKIE, sessionId, {
       httpOnly: true,

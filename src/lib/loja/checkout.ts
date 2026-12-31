@@ -17,7 +17,7 @@ const submitNotice = (p: Product) => {
     const waiver =
       p.currency === 'brl'
         ? `O acesso ${what} é liberado logo depois do pagamento.`
-        : `Ao pagar, você pede o acesso imediato ${what} e abre mão do prazo de 14 dias para desistência.`
+        : `Ao pagar, você pede o acesso imediato ${what} e abre mão do prazo de 14 dias para desistência.${p.currency ? '' : ' IVA incluído.'}`
     return hasGuarantee(p)
       ? `Garantia de 15 dias: responda ao e-mail da compra e devolvemos o seu dinheiro. ${waiver}`
       : waiver
@@ -65,7 +65,11 @@ export function createStoreSession(
         price_data: {
           currency: product.currency ?? 'eur',
           unit_amount: product.priceCents,
-          product_data: { name: product.name, images: [image] },
+          product_data: {
+            name: product.name,
+            images: [image],
+            ...(product.description ? { description: product.description } : {}),
+          },
         },
         quantity: 1,
       },

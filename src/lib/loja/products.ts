@@ -8,9 +8,16 @@ export const STORE_PROJECT = 'lowticket'
 /** 'es': espanhol de Espanha. 'br': português do Brasil. */
 export type Lang = 'es' | 'br'
 
+/** Cara de um parceiro na página de obrigado e no e-mail (nome no topo e cores). */
+export type Brand = { name: string; background: string; text: string; button: string; buttonText: string }
+
 export type Product = {
   slug: string
   name: string
+  /** Texto por baixo do nome no checkout. */
+  description?: string
+  /** Sem valor: a moldura da WHFDEV. */
+  brand?: Brand
   priceCents: number
   /**
    * Sem valor: euros. Em dólares o checkout aceita só cartão e não fala em IVA.
@@ -44,7 +51,23 @@ export type Product = {
   bumpOnly?: boolean
 }
 
+const ROTA_LEGAL: Omit<Product, 'slug' | 'priceCents'> = {
+  name: 'Morar em Portugal ou na Espanha: o caminho legal',
+  shortName: 'Guia Rota Legal',
+  description:
+    'Guia em PDF para brasileiros, edição 2027. 80 páginas, 19 caminhos legais (10 em Portugal e 9 na Espanha), com documentos, custos, passo a passo e links oficiais. Conteúdo informativo, não é consulta jurídica e não garante visto.',
+  lang: 'br',
+  salesUrl: 'https://www.youtube.com/@rotalegalptes',
+  background: '#001a43',
+  button: '#ffc632',
+  brand: { name: 'Rota Legal', background: '#001a43', text: '#fff6e6', button: '#ffc632', buttonText: '#001a43' },
+  files: [{ file: 'Rota-Legal-Portugal-ou-Espanha.pdf', label: 'Guia Rota Legal (PDF)' }],
+}
+
 const list: Product[] = [
+  // Guia do canal Rota Legal: o mesmo PDF em euros (Europa) e em reais (Brasil).
+  { ...ROTA_LEGAL, slug: 'rota-legal', priceCents: 1999 },
+  { ...ROTA_LEGAL, slug: 'rota-legal-br', priceCents: 11990, currency: 'brl' },
   {
     slug: 'fichas-de-tosquia',
     name: 'Fichas de Tosquia',

@@ -46,11 +46,13 @@ export async function deliverStoreSession(sessionId: string): Promise<'sent' | '
     app: appAccess(product),
     guarantee: hasGuarantee(product),
     lang: product.lang,
+    brand: product.brand,
     files: files.map((f, i) => ({ label: f.label, url: storeDownloadUrl(token, i, product.lang) })),
     pageUrl: `${siteUrl()}/loja/${product.slug}/obrigado?session_id=${session.id}&origem=email`,
   })
   const r = await resend.emails.send(
-    { from: FROM_EMAIL, to, replyTo: REPLY_TO, subject, html, text },
+    // Com marca de parceiro, o nome do remetente é o dela (o endereço é o mesmo).
+    { from: product.brand ? FROM_EMAIL.replace(/^[^<]*</, `${product.brand.name} <`) : FROM_EMAIL, to, replyTo: REPLY_TO, subject, html, text },
     { idempotencyKey: `loja-deliver-${session.id}` },
   )
   if (r.error) {
