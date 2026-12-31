@@ -13,7 +13,11 @@ const submitNotice = (p: Product) => {
   }
   if (p.lang === 'br') {
     const what = onlyPdf ? 'ao PDF' : 'aos arquivos'
-    const waiver = `Ao pagar, você pede o acesso imediato ${what} e abre mão do prazo de 14 dias para desistência.`
+    // No Brasil o direito de arrependimento (CDC, art. 49) não se renuncia: só avisa da entrega.
+    const waiver =
+      p.currency === 'brl'
+        ? `O acesso ${what} é liberado logo depois do pagamento.`
+        : `Ao pagar, você pede o acesso imediato ${what} e abre mão do prazo de 14 dias para desistência.`
     return hasGuarantee(p)
       ? `Garantia de 15 dias: responda ao e-mail da compra e devolvemos o seu dinheiro. ${waiver}`
       : waiver

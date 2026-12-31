@@ -10,7 +10,7 @@ type DeliveryEmail = {
   pageUrl: string
   guarantee: boolean
   lang?: Lang
-  /** Aplicação incluída (só nos produtos em português de Portugal). */
+  /** Aplicação incluída (endereço e código de acesso). */
   app?: { url: string; code: string } | null
 }
 
@@ -80,6 +80,7 @@ function storeDeliveryEmailBr(opts: DeliveryEmail): Message {
     '',
     ...opts.files.map((f) => `${f.label}: ${f.url}`),
     '',
+    ...(opts.app ? [`Aplicativo: ${opts.app.url}`, `Código de acesso: ${opts.app.code}`, ''] : []),
     'Os links valem por pelo menos 30 dias. Salve o arquivo no celular ou no computador.',
     `Se precisar de novos links: ${opts.pageUrl}`,
     '',
@@ -87,7 +88,7 @@ function storeDeliveryEmailBr(opts: DeliveryEmail): Message {
   ].join('\n')
   const body = `<p>Olá,</p><p>Obrigado pela compra! Aqui está o seu <strong>${escapeHtml(opts.productName)}</strong>.</p>${opts.files
     .map((f) => button(f.url, `Baixar: ${f.label}`))
-    .join('')}<p style="font-size:13px;color:#5f5f6b">Os links valem por pelo menos 30 dias. Salve o arquivo no celular ou no computador. Se precisar de novos links, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abra esta página</a>.</p><p>${help}</p>`
+    .join('')}${opts.app ? appBlock(opts.app, 'br') : ''}<p style="font-size:13px;color:#5f5f6b">Os links valem por pelo menos 30 dias. Salve o arquivo no celular ou no computador. Se precisar de novos links, <a href="${escapeHtml(opts.pageUrl)}" style="color:#1f1f24">abra esta página</a>.</p><p>${help}</p>`
   const html = `<!doctype html><html lang="pt-BR"><body style="${BODY_STYLE}">${shell(`${siteUrl()}/whfdev.png`, body)}</body></html>`
   return { subject, html, text }
 }

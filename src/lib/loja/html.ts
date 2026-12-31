@@ -11,7 +11,9 @@ export const appBlock = (app: { url: string; code: string }, lang?: 'es' | 'br')
   const t =
     lang === 'es'
       ? ['Tu aplicación', 'Abrir la aplicación', 'Código de acceso']
-      : ['A sua aplicação', 'Abrir a aplicação', 'Código de acesso']
+      : lang === 'br'
+        ? ['Seu aplicativo', 'Abrir o aplicativo', 'Código de acesso']
+        : ['A sua aplicação', 'Abrir a aplicação', 'Código de acesso']
   return `<div style="margin:20px 0;padding:16px;border:1px solid #e4e4ea;border-radius:12px;text-align:center"><p style="margin:0">${t[0]}</p>${button(app.url, t[1])}<p style="margin:0;font-size:13px;word-break:break-all">${escapeHtml(app.url)}</p><p style="margin:12px 0 0">${t[2]}: <strong style="font-family:ui-monospace,Menlo,monospace;font-size:18px">${escapeHtml(app.code)}</strong></p></div>`
 }
 

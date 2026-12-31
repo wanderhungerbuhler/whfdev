@@ -3,7 +3,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 import { storeAccess } from '@/lib/loja/delivery'
 import { createStoreToken, storeDownloadUrl } from '@/lib/loja/download'
 import { appBlock, BODY_STYLE, button, escapeHtml, shell } from '@/lib/loja/html'
-import { appAccess, formatEur, getProduct, type Product } from '@/lib/loja/products'
+import { appAccess, formatPrice, getProduct, type Product } from '@/lib/loja/products'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -83,7 +83,7 @@ function offerBlock(product: Product, token: string): string {
   if (!offer || !extra) return ''
   const es = product.lang === 'es'
   const href = `/loja/${extra.slug}/comprar?compra=${encodeURIComponent(token)}`
-  return `<div style="margin-top:28px;padding-top:24px;border-top:1px solid #e4e4ea;text-align:center"><h2 style="font-size:18px;margin:0 0 12px">${escapeHtml(offer.title)}</h2><img src="/loja/${extra.slug}.jpg" alt="${escapeHtml(extra.name)}" width="280" height="280" style="max-width:100%;height:auto;border-radius:12px"><p>${escapeHtml(offer.text)}</p><p style="font-weight:700">${formatEur(extra.priceCents)} · ${es ? 'IVA incluido' : 'IVA incluído'}</p>${button(href, offer.cta)}<p style="font-size:13px;color:#5f5f6b">${es ? 'Es una compra aparte y opcional.' : 'É uma compra à parte e opcional.'}</p></div>`
+  return `<div style="margin-top:28px;padding-top:24px;border-top:1px solid #e4e4ea;text-align:center"><h2 style="font-size:18px;margin:0 0 12px">${escapeHtml(offer.title)}</h2><img src="/loja/${extra.slug}.jpg" alt="${escapeHtml(extra.name)}" width="280" height="280" style="max-width:100%;height:auto;border-radius:12px"><p>${escapeHtml(offer.text)}</p><p style="font-weight:700">${formatPrice(extra, extra.priceCents)}${extra.currency ? '' : ` · ${es ? 'IVA incluido' : 'IVA incluído'}`}</p>${button(href, offer.cta)}<p style="font-size:13px;color:#5f5f6b">${es ? 'Es una compra aparte y opcional.' : 'É uma compra à parte e opcional.'}</p></div>`
 }
 
 /**
@@ -91,7 +91,7 @@ function offerBlock(product: Product, token: string): string {
  * (mesmo cookie `whfdev-consent` do site) e uma vez por compra. O session_id sai
  * do endereço antes de o pixel carregar, para não ser enviado à Meta.
  */
-function pixelScript(o: { pixelId: string; sessionId: string; value: number; currency: 'EUR' | 'USD'; track: boolean }): string {
+function pixelScript(o: { pixelId: string; sessionId: string; value: number; currency: 'EUR' | 'USD' | 'BRL'; track: boolean }): string {
   return `<script>(function(){
 history.replaceState(null,'',location.pathname);
 if(!${o.track})return;
@@ -153,7 +153,7 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
   const track = q.get('origem') !== 'email' || access.multibanco
   // Sem pixel: só tira o session_id do endereço, sem pedir cookies.
   const script = product.pixelId
-    ? banner(t) + pixelScript({ pixelId: product.pixelId, sessionId, value: access.amountCents / 100, currency: product.currency === 'usd' ? 'USD' : 'EUR', track })
+    ? banner(t) + pixelScript({ pixelId: product.pixelId, sessionId, value: access.amountCents / 100, currency: product.currency === 'usd' ? 'USD' : product.currency === 'brl' ? 'BRL' : 'EUR', track })
     : `<script>history.replaceState(null,'',location.pathname)</script>`
   const res = new NextResponse(page(t, body, script), { status: 200, headers: baseHeaders })
   if (fromQuery) {

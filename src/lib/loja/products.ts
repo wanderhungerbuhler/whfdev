@@ -12,8 +12,11 @@ export type Product = {
   slug: string
   name: string
   priceCents: number
-  /** Sem valor: euros. Em dólares o checkout aceita só cartão e não fala em IVA. */
-  currency?: 'usd'
+  /**
+   * Sem valor: euros. Em dólares o checkout aceita só cartão e não fala em IVA.
+   * Em reais (Brasil) usa os métodos da conta (cartão e Pix) e não fala em IVA.
+   */
+  currency?: 'usd' | 'brl'
   salesUrl: string
   /** Sem pixel: a página de obrigado não mede nada nem pede cookies. */
   pixelId?: string
@@ -211,6 +214,38 @@ const list: Product[] = [
     files: [{ file: 'TikTok-Shop-kit-guiones-UGC-ES.pdf', label: 'Kit de guiones UGC' }],
   },
   {
+    slug: 'tiktok-shop-br',
+    name: 'TikTok Shop do zero à loja aberta',
+    lang: 'br',
+    currency: 'brl',
+    priceCents: 3700,
+    salesUrl: 'https://guia-loja-br.whfdev.com/',
+    pixelId: '1600027085488857',
+    background: '#0E1017',
+    button: '#FF3B6B',
+    app: { url: 'https://app-tiktokshop-br.whfdev.com', codeEnv: 'LOJA_TIKTOK_BR_APP_CODE' },
+    files: [{ file: 'TikTok-Shop-do-zero-a-loja-aberta-BR.pdf', label: 'Guia: TikTok Shop do zero à loja aberta' }],
+    bump: { slug: 'kit-roteiros-tiktok-br', priceId: 'price_1UsmlKIaeL9KflSk7ysTxsNt' },
+    offer: {
+      slug: 'kit-roteiros-tiktok-br',
+      title: 'Grave seus primeiros vídeos com roteiro',
+      text: 'Kit de roteiros UGC em PDF para gravar vídeos para o TikTok Shop sem ficar olhando para a câmera sem saber o que dizer.',
+      cta: 'Quero o Kit de roteiros UGC',
+    },
+  },
+  {
+    slug: 'kit-roteiros-tiktok-br',
+    name: 'Kit de roteiros UGC',
+    lang: 'br',
+    currency: 'brl',
+    priceCents: 1990,
+    salesUrl: 'https://guia-loja-br.whfdev.com/',
+    pixelId: '1600027085488857',
+    background: '#0E1017',
+    button: '#FF3B6B',
+    files: [{ file: 'TikTok-Shop-kit-roteiros-UGC-BR.pdf', label: 'Kit de roteiros UGC' }],
+  },
+  {
     slug: 'mesa-de-festa-sem-acucar',
     name: 'Mesa de Festa Sem Açúcar',
     bumpOnly: true,
@@ -251,9 +286,13 @@ export const contentType = (file: string) =>
 
 export const formatEur = (cents: number) => `${(cents / 100).toFixed(2).replace('.', ',')} €`
 
+/** Preço na moeda do produto (R$ 19,90 · 9,90 € · $9.90). */
+export const formatPrice = (p: Product, cents: number) =>
+  p.currency === 'brl' ? `R$ ${(cents / 100).toFixed(2).replace('.', ',')}` : p.currency === 'usd' ? `$${(cents / 100).toFixed(2)}` : formatEur(cents)
+
 /** Garantia comercial de 15 dias (decisão de 29/12/2026): os produtos com página de venda. */
 export const hasGuarantee = (p: Product) =>
-  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'limpeza-espanha', 'limpeza-eua', 'fritas-de-cookie-pt', 'tiktok-shop', 'kit-guioes-tiktok', 'tiktok-shop-es', 'kit-guiones-tiktok-es'].includes(p.slug)
+  ['fichas-de-tosquia', 'doces-da-avo', 'limpeza-portugal', 'limpeza-espanha', 'limpeza-eua', 'fritas-de-cookie-pt', 'tiktok-shop', 'kit-guioes-tiktok', 'tiktok-shop-es', 'kit-guiones-tiktok-es', 'tiktok-shop-br', 'kit-roteiros-tiktok-br'].includes(p.slug)
 
 /** Ficheiros a entregar, pela ordem dos links: os do produto e depois os do extra comprado. */
 export function deliveryFiles(p: Product, withBump: boolean) {
