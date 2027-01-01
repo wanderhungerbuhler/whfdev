@@ -219,4 +219,5 @@ Página privada por cliente em `/cliente/[token]` (sem login, só português de 
 - TikTok Shop: `tiktok-shop` (€49,90, extra/oferta `kit-guioes-tiktok` €9,90, pixel 1600027085488857). `app` no produto entrega o endereço e o código da aplicação no e-mail e na página de obrigado; o código vem de `LOJA_TIKTOK_APP_CODE` (Vercel), nunca do repositório.
 - Espanha: `lang: 'es'` no produto põe checkout, obrigado, e-mail e erros em espanhol (`limpeza-espanha`, pixel 1873957946943984).
 - Rota Legal (guia de um canal parceiro): `rota-legal` (19,99 €) e `rota-legal-br` (R$ 119,90), o mesmo PDF em `loja/<slug>/`. `brand` no produto põe nome e cores do parceiro na página de obrigado, no e-mail e no nome do remetente; `description` aparece no checkout. Sem pixel, extra, oferta nem garantia comercial.
+- Link público único: `/loja/rota-legal` (`src/app/loja/rota-legal/route.ts`) redireciona pelo país (`x-vercel-ip-country`): BR → `rota-legal-br/comprar`, resto → `rota-legal/comprar`, mantendo a query.
 
