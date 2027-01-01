@@ -57,7 +57,7 @@ const ROTA_LEGAL: Omit<Product, 'slug' | 'priceCents'> = {
   description:
     'Guia em PDF para brasileiros, edição 2027. 80 páginas, 19 caminhos legais (10 em Portugal e 9 na Espanha), com documentos, custos, passo a passo e links oficiais. Conteúdo informativo, não é consulta jurídica e não garante visto.',
   lang: 'br',
-  salesUrl: 'https://www.youtube.com/@rotalegalptes',
+  salesUrl: 'https://www.youtube.com/@rotalegaleuropa',
   background: '#001a43',
   button: '#ffc632',
   brand: { name: 'Rota Legal', background: '#001a43', text: '#fff6e6', button: '#ffc632', buttonText: '#001a43' },
