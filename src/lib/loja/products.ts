@@ -49,6 +49,8 @@ export type Product = {
   app?: { url: string; codeEnv: string }
   /** Subir quando a imagem mudar com o mesmo nome: o Stripe guarda a antiga em cache. */
   imageVersion?: number
+  /** Ficheiro em public/loja/, quando não é `<slug>.jpg`. */
+  image?: string
   /** Só se vende como extra: não tem link de compra próprio. */
   bumpOnly?: boolean
 }
@@ -64,7 +66,7 @@ const ROTA_LEGAL: Omit<Product, 'slug' | 'priceCents'> = {
   button: '#ffc632',
   brand: { name: 'Rota Legal Europa', background: '#001a43', text: '#fff6e6', button: '#ffc632', buttonText: '#001a43' },
   statementSuffix: 'ROTA LEGAL',
-  imageVersion: 3,
+  image: 'rota-legal-capa-2027.jpg',
   pixelId: '1733040028351331',
   files: [{ file: 'Rota-Legal-Portugal-ou-Espanha.pdf', label: 'Guia Rota Legal Europa (PDF)' }],
 }
@@ -302,7 +304,7 @@ export function getProduct(slug: string | null | undefined): Product | null {
 
 /** Imagem quadrada do produto (public/loja/), em URL pública porque é o Stripe que a lê. */
 export const productImage = (p: Product) => 
-  `https://www.whfdev.com/loja/${p.slug}.jpg${p.imageVersion ? `?v=${p.imageVersion}` : ''}`
+  `https://www.whfdev.com/loja/${p.image ?? `${p.slug}.jpg`}${p.imageVersion ? `?v=${p.imageVersion}` : ''}`
 
 const CONTENT_TYPES: Record<string, string> = {
   pdf: 'application/pdf',
