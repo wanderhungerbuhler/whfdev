@@ -52,8 +52,8 @@ export type Product = {
 }
 
 const ROTA_LEGAL: Omit<Product, 'slug' | 'priceCents'> = {
-  name: 'Morar em Portugal ou na Espanha: o caminho legal',
-  shortName: 'Guia Rota Legal',
+  name: 'Guia Rota Legal Europa em PDF',
+  shortName: 'Guia Rota Legal Europa em PDF',
   description:
     'Guia em PDF para brasileiros, edição 2027. 80 páginas, 19 caminhos legais (10 em Portugal e 9 na Espanha), com documentos, custos, passo a passo e links oficiais. Conteúdo informativo, não é consulta jurídica e não garante visto.',
   lang: 'br',
@@ -63,13 +63,14 @@ const ROTA_LEGAL: Omit<Product, 'slug' | 'priceCents'> = {
   brand: { name: 'Rota Legal', background: '#001a43', text: '#fff6e6', button: '#ffc632', buttonText: '#001a43' },
   imageVersion: 2,
   pixelId: '1733040028351331',
-  files: [{ file: 'Rota-Legal-Portugal-ou-Espanha.pdf', label: 'Guia Rota Legal (PDF)' }],
+  files: [{ file: 'Rota-Legal-Portugal-ou-Espanha.pdf', label: 'Guia Rota Legal Europa (PDF)' }],
 }
 
 const list: Product[] = [
-  // Guia do canal Rota Legal: o mesmo PDF em euros (Europa) e em reais (Brasil).
+  // Guia do canal Rota Legal: o mesmo PDF em euros (Europa), reais (Brasil) e dólares (resto do mundo).
   { ...ROTA_LEGAL, slug: 'rota-legal', priceCents: 890 },
   { ...ROTA_LEGAL, slug: 'rota-legal-br', priceCents: 4700, currency: 'brl' },
+  { ...ROTA_LEGAL, slug: 'rota-legal-us', priceCents: 990, currency: 'usd' },
   {
     slug: 'fichas-de-tosquia',
     name: 'Fichas de Tosquia',
