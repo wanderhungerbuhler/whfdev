@@ -62,6 +62,7 @@ const ROTA_LEGAL: Omit<Product, 'slug' | 'priceCents'> = {
   button: '#ffc632',
   brand: { name: 'Rota Legal', background: '#001a43', text: '#fff6e6', button: '#ffc632', buttonText: '#001a43' },
   imageVersion: 2,
+  pixelId: '1733040028351331',
   files: [{ file: 'Rota-Legal-Portugal-ou-Espanha.pdf', label: 'Guia Rota Legal (PDF)' }],
 }
 
