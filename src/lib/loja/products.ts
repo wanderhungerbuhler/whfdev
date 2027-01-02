@@ -76,6 +76,20 @@ const list: Product[] = [
   { ...ROTA_LEGAL, slug: 'rota-legal', priceCents: 990 },
   { ...ROTA_LEGAL, slug: 'rota-legal-br', priceCents: 4700, currency: 'brl' },
   { ...ROTA_LEGAL, slug: 'rota-legal-us', priceCents: 990, currency: 'usd' },
+  // Edición en español para Latinoamérica (el mismo enlace /guia la elige por país).
+  {
+    ...ROTA_LEGAL,
+    slug: 'rota-legal-es',
+    priceCents: 990,
+    currency: 'usd',
+    lang: 'es',
+    name: 'Guía Rota Legal Europa en PDF',
+    shortName: 'Guía Rota Legal Europa en PDF',
+    description:
+      'Guía en PDF, edición 2027. 19 caminos legales (9 en España y 10 en Portugal), con requisitos, documentos, costos, paso a paso y enlaces oficiales. Contenido informativo, no es asesoría jurídica y no garantiza visado.',
+    image: 'rota-legal-es.jpg',
+    files: [{ file: 'Guia-Rota-Legal-Europa-ES.pdf', label: 'Guía Rota Legal Europa (PDF)' }],
+  },
   {
     slug: 'fichas-de-tosquia',
     name: 'Fichas de Tosquia',
