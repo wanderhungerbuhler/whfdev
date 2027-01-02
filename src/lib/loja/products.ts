@@ -57,7 +57,7 @@ const ROTA_LEGAL: Omit<Product, 'slug' | 'priceCents'> = {
   description:
     'Guia em PDF para brasileiros, edição 2027. 80 páginas, 19 caminhos legais (10 em Portugal e 9 na Espanha), com documentos, custos, passo a passo e links oficiais. Conteúdo informativo, não é consulta jurídica e não garante visto.',
   lang: 'br',
-  salesUrl: 'https://www.youtube.com/@rotalegaleuropa',
+  salesUrl: 'https://rotalegaleuropa.com',
   background: '#001a43',
   button: '#ffc632',
   brand: { name: 'Rota Legal', background: '#001a43', text: '#fff6e6', button: '#ffc632', buttonText: '#001a43' },
@@ -67,8 +67,8 @@ const ROTA_LEGAL: Omit<Product, 'slug' | 'priceCents'> = {
 
 const list: Product[] = [
   // Guia do canal Rota Legal: o mesmo PDF em euros (Europa) e em reais (Brasil).
-  { ...ROTA_LEGAL, slug: 'rota-legal', priceCents: 1999 },
-  { ...ROTA_LEGAL, slug: 'rota-legal-br', priceCents: 11990, currency: 'brl' },
+  { ...ROTA_LEGAL, slug: 'rota-legal', priceCents: 890 },
+  { ...ROTA_LEGAL, slug: 'rota-legal-br', priceCents: 4700, currency: 'brl' },
   {
     slug: 'fichas-de-tosquia',
     name: 'Fichas de Tosquia',
