@@ -6,7 +6,7 @@ import { stripe } from '@/lib/stripe'
 const submitNotice = (p: Product) => {
   const onlyPdf = deliveryFiles(p, true).every((f) => f.file.endsWith('.pdf'))
   if (p.lang === 'es') {
-    const waiver = `Al pagar, pides el acceso inmediato ${onlyPdf ? 'al PDF' : 'a los archivos'} y renuncias a los 14 días de desistimiento. IVA incluido.`
+    const waiver = `Al pagar, pides el acceso inmediato ${onlyPdf ? 'al PDF' : 'a los archivos'} y renuncias a los 14 días de desistimiento.${p.currency ? '' : ' IVA incluido.'}`
     return hasGuarantee(p)
       ? `Garantía de 15 días: responde al email de la compra y te devolvemos el dinero. ${waiver}`
       : waiver
