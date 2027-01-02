@@ -68,7 +68,7 @@ const ROTA_LEGAL: Omit<Product, 'slug' | 'priceCents'> = {
 
 const list: Product[] = [
   // Guia do canal Rota Legal: o mesmo PDF em euros (Europa), reais (Brasil) e dólares (resto do mundo).
-  { ...ROTA_LEGAL, slug: 'rota-legal', priceCents: 890 },
+  { ...ROTA_LEGAL, slug: 'rota-legal', priceCents: 990 },
   { ...ROTA_LEGAL, slug: 'rota-legal-br', priceCents: 4700, currency: 'brl' },
   { ...ROTA_LEGAL, slug: 'rota-legal-us', priceCents: 990, currency: 'usd' },
   {
@@ -99,7 +99,7 @@ const list: Product[] = [
   {
     slug: 'limpeza-portugal',
     name: 'Como abrir uma empresa de limpeza em Portugal',
-    priceCents: 1490,
+    priceCents: 990,
     salesUrl: 'https://www.riacasa.pt/ebook-empresa-limpeza/',
     pixelId: '1873957946943984',
     background: '#2C3D20',
@@ -141,7 +141,7 @@ const list: Product[] = [
     name: 'Cómo abrir una empresa de limpieza en España',
     lang: 'es',
     pixelId: '1873957946943984',
-    priceCents: 1490,
+    priceCents: 990,
     salesUrl: 'https://www.riacasa.pt/ebook-empresa-limpeza/es/',
     background: '#2C3D20',
     button: '#4A612C',
@@ -213,7 +213,7 @@ const list: Product[] = [
     slug: 'tiktok-shop-es',
     name: 'TikTok Shop de cero a tienda abierta',
     lang: 'es',
-    priceCents: 1990,
+    priceCents: 990,
     salesUrl: 'https://guia-tienda-es.whfdev.com/',
     pixelId: '1600027085488857',
     background: '#0E1017',
