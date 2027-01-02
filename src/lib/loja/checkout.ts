@@ -91,7 +91,11 @@ export function createStoreSession(
     },
     custom_text: { submit: { message: submitNotice(product) } },
     metadata,
-    payment_intent_data: { description: product.name, metadata },
+    payment_intent_data: {
+      description: product.name,
+      metadata,
+      ...(product.statementSuffix ? { statement_descriptor_suffix: product.statementSuffix } : {}),
+    },
     success_url: `${siteUrl()}/loja/${product.slug}/obrigado?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: cancelUrl,
   })

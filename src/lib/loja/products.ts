@@ -18,6 +18,8 @@ export type Product = {
   description?: string
   /** Sem valor: a moldura da WHFDEV. */
   brand?: Brand
+  /** Fim do nome na fatura do cartão ("WHFDEV.COM* <sufixo>", até 22 no total). Sem valor: só o da conta. */
+  statementSuffix?: string
   priceCents: number
   /**
    * Sem valor: euros. Em dólares o checkout aceita só cartão e não fala em IVA.
@@ -60,7 +62,8 @@ const ROTA_LEGAL: Omit<Product, 'slug' | 'priceCents'> = {
   salesUrl: 'https://rotalegaleuropa.com',
   background: '#001a43',
   button: '#ffc632',
-  brand: { name: 'Rota Legal', background: '#001a43', text: '#fff6e6', button: '#ffc632', buttonText: '#001a43' },
+  brand: { name: 'Rota Legal Europa', background: '#001a43', text: '#fff6e6', button: '#ffc632', buttonText: '#001a43' },
+  statementSuffix: 'ROTA LEGAL',
   imageVersion: 3,
   pixelId: '1733040028351331',
   files: [{ file: 'Rota-Legal-Portugal-ou-Espanha.pdf', label: 'Guia Rota Legal Europa (PDF)' }],
